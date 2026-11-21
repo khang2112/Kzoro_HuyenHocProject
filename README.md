@@ -106,5 +106,4 @@ Kiểm thử backend xác minh: không thể tự đăng bài khi chưa đăng n
 Bộ hình Rider–Waite–Smith nguyên tác của Pamela Colman Smith (1909). Trạng thái quyền đối với **bản scan, phục chế và nhãn hiệu hiện đại** cần được kiểm tra trước khi kinh doanh hoặc quảng cáo dự án. Xem nguồn và đường dẫn chi tiết trong `docs/SOURCES.md`.
 
 Đọc lá số và trải Tarot nên được xem như hoạt động học thuật/văn hóa và tự chiêm nghiệm, không thay thế tư vấn pháp lý, y tế, tâm lý hay tài chính.
-#   K z o r o _ H u y e n H o c P r o j e c t  
- 
+#
