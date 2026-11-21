@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict');
+const A=require('../js/astro.js');
+const T=require('../js/tarot-data.js');
+const example=A.buildChart({year:1979,month:5,day:12,hour:2,gender:'female',viewYear:2026});
+assert.equal(example.yearName,'Kỷ Mùi');
+assert.equal(example.menh,4,'Mệnh = Thìn');
+assert.equal(example.cuc.name,'Mộc Tam Cục');
+assert.equal(example.tuvi,5,'Tử Vi = Tỵ');
+assert.equal(example.stars.find(s=>s.name==='Thiên Cơ').pos,4,'Thiên Cơ = Thìn');
+assert.equal(example.stars.filter(s=>s.group==='main').length,14);
+assert.equal(new Set(example.stars.filter(s=>s.group==='main').map(s=>s.name)).size,14);
+assert.equal(example.palaces.length,12);
+assert.ok(example.stars.length >= 120,'Ca mẫu phải an được ít nhất 120 vị trí sao và dấu hạn');
+assert.ok(example.stars.filter(s=>s.group==='main').every(s=>s.brightness===null || ['Miếu','Vượng','Đắc','Bình','Hãm'].includes(s.brightness.label)),'Độ sáng chính tinh hợp lệ');
+assert.ok(example.stars.some(s=>s.name==='Lưu Thái Tuế'),'Cần có sao lưu niên');
+const differentYear=A.buildChart({year:1979,month:5,day:12,hour:2,gender:'female',viewYear:2027});
+assert.notEqual(example.stars.find(s=>s.name==='Lưu Thái Tuế').pos,differentYear.stars.find(s=>s.name==='Lưu Thái Tuế').pos,'Sao lưu phải đổi khi đổi năm xem');
+assert.ok(example.stars.some(s=>s.name==='Hóa Kỵ'));
+assert.ok(example.stars.some(s=>s.name==='Tuần'));
+assert.ok(example.stars.some(s=>s.name==='Triệt'));
+assert.equal(example.decade.length,12);
+assert.equal(example.age,48);
+assert.equal(A.getTuViPos(6,6),2,'Hỏa Lục Cục ngày 6 = Dần');
+assert.equal(A.getTuViPos(10,3),7,'Mộc Tam Cục ngày 10 = Mùi');
+const dates=[[10,2,2024,1,1,2024],[1,1,2000,25,11,1999],[21,11,2026,13,10,2026],[22,1,2023,1,1,2023]];
+for(const [d,m,y,ld,lm,ly] of dates){const got=A.solarToLunar(d,m,y);assert.deepEqual([got.day,got.month,got.year],[ld,lm,ly]);const back=A.lunarToSolar(got.day,got.month,got.year,got.isLeap);assert.deepEqual(back,{day:d,month:m,year:y});}
+assert.equal(A.chiHour(23),0);assert.equal(A.chiHour(0),0);assert.equal(A.chiHour(3),2);assert.equal(A.chiHour(22),11);
+assert.equal(T.ALL.length,78);assert.equal(T.majors.length,22);assert.equal(T.minors.length,56);assert.equal(new Set(T.ALL.map(c=>c.id)).size,78);
+for(let day=1;day<=30;day+=5){for(let month=1;month<=12;month+=3){let c=A.buildChart({day,month,year:1996,hour:5,gender:'male'});assert.equal(c.stars.filter(s=>s.group==='main').length,14);assert.ok(c.stars.length>90);}}
+console.log('PASS: Tử Vi an Mệnh/Thân/Cục/14 chính tinh/phụ tinh/đại hạn/tiểu hạn; chuyển đổi lịch; bộ RWS 78 lá.');
