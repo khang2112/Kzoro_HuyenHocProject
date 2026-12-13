@@ -1,6 +1,7 @@
-"""Kzoro Studio: FastAPI + SQLite backend for owner-authenticated content management,
+"""Kzoro Studio: FastAPI + SQLite/PostgreSQL backend for owner-authenticated content management,
 AI-powered Tu Vi & Tarot interpretation, and NotebookLM knowledge base integration.
-No account/password is included in this project. Set up owner with setup-admin command.
+No account/password is included in this project. Set up owner with setup-admin command
+or via KZORO_ADMIN_PASSWORD environment variable on cloud hosts.
 """
 from __future__ import annotations
 
@@ -46,92 +47,202 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
 
+def get_database_url() -> str:
+    url = os.getenv('DATABASE_URL', '').strip()
+    if url.startswith('postgres://'):
+        url = 'postgresql://' + url[len('postgres://'):]
+    return url
+
+
+def is_postgres() -> bool:
+    return get_database_url().startswith('postgresql://')
+
+
+class DBWrapper:
+    """Thin compatibility layer supporting both local SQLite and external PostgreSQL."""
+
+    def __init__(self, conn, postgres: bool):
+        self.conn = conn
+        self.postgres = postgres
+
+    def _sql(self, sql: str) -> str:
+        return sql.replace('?', '%s') if self.postgres else sql
+
+    def execute(self, sql: str, params=()):
+        return self.conn.execute(self._sql(sql), params)
+
+    def insert_id(self, sql: str, params=()) -> int:
+        if self.postgres:
+            row = self.conn.execute(self._sql(sql) + ' RETURNING id', params).fetchone()
+            return int(row['id'])
+        cur = self.conn.execute(sql, params)
+        return int(cur.lastrowid)
+
+
 @contextmanager
 def db_conn():
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(DB_PATH), timeout=20)
-    conn.row_factory = sqlite3.Row
-    conn.execute('PRAGMA foreign_keys=ON')
-    conn.execute('PRAGMA journal_mode=WAL')
-    try:
-        yield conn
-        conn.commit()
-    except Exception:
-        conn.rollback()
-        raise
-    finally:
-        conn.close()
+    if is_postgres():
+        import psycopg
+        from psycopg.rows import dict_row
+        conn = psycopg.connect(get_database_url(), row_factory=dict_row, connect_timeout=15)
+        try:
+            yield DBWrapper(conn, postgres=True)
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+    else:
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(DB_PATH), timeout=20)
+        conn.row_factory = sqlite3.Row
+        conn.execute('PRAGMA foreign_keys=ON')
+        conn.execute('PRAGMA journal_mode=WAL')
+        try:
+            yield DBWrapper(conn, postgres=False)
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+
+SQLITE_SCHEMA = '''
+CREATE TABLE IF NOT EXISTS owner(
+    username TEXT PRIMARY KEY,
+    password_salt TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions(
+    token_hash TEXT PRIMARY KEY,
+    username TEXT NOT NULL,
+    csrf TEXT NOT NULL,
+    expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS posts(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL,
+    body TEXT NOT NULL,
+    status TEXT NOT NULL CHECK(status IN ('draft','published')),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS interpretations(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    target_type TEXT NOT NULL,
+    target_key TEXT NOT NULL,
+    orientation TEXT NOT NULL,
+    title TEXT NOT NULL DEFAULT '',
+    body TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    UNIQUE(target_type,target_key,orientation)
+);
+CREATE TABLE IF NOT EXISTS contributions(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    target_type TEXT NOT NULL,
+    target_key TEXT NOT NULL,
+    orientation TEXT NOT NULL,
+    body TEXT NOT NULL,
+    status TEXT NOT NULL CHECK(status IN ('pending','approved','rejected')),
+    created_at TEXT NOT NULL,
+    reviewed_at TEXT
+);
+CREATE TABLE IF NOT EXISTS settings(
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS knowledge_docs(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    source TEXT NOT NULL DEFAULT 'NotebookLM Tử vi',
+    tags TEXT NOT NULL DEFAULT '',
+    content TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+'''
+
+POSTGRES_STATEMENTS = [
+    '''CREATE TABLE IF NOT EXISTS owner(
+        username TEXT PRIMARY KEY,
+        password_salt TEXT NOT NULL,
+        password_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    )''',
+    '''CREATE TABLE IF NOT EXISTS sessions(
+        token_hash TEXT PRIMARY KEY,
+        username TEXT NOT NULL,
+        csrf TEXT NOT NULL,
+        expires BIGINT NOT NULL
+    )''',
+    '''CREATE TABLE IF NOT EXISTS posts(
+        id SERIAL PRIMARY KEY,
+        title TEXT NOT NULL,
+        summary TEXT NOT NULL DEFAULT '',
+        category TEXT NOT NULL,
+        body TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('draft','published')),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )''',
+    '''CREATE TABLE IF NOT EXISTS interpretations(
+        id SERIAL PRIMARY KEY,
+        target_type TEXT NOT NULL,
+        target_key TEXT NOT NULL,
+        orientation TEXT NOT NULL,
+        title TEXT NOT NULL DEFAULT '',
+        body TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(target_type,target_key,orientation)
+    )''',
+    '''CREATE TABLE IF NOT EXISTS contributions(
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        target_type TEXT NOT NULL,
+        target_key TEXT NOT NULL,
+        orientation TEXT NOT NULL,
+        body TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('pending','approved','rejected')),
+        created_at TEXT NOT NULL,
+        reviewed_at TEXT
+    )''',
+    '''CREATE TABLE IF NOT EXISTS settings(
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    )''',
+    '''CREATE TABLE IF NOT EXISTS knowledge_docs(
+        id SERIAL PRIMARY KEY,
+        title TEXT NOT NULL,
+        source TEXT NOT NULL DEFAULT 'NotebookLM Tử vi',
+        tags TEXT NOT NULL DEFAULT '',
+        content TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    )''',
+]
 
 
 def init_db():
     with db_conn() as db:
-        db.executescript('''
-        CREATE TABLE IF NOT EXISTS owner(
-            username TEXT PRIMARY KEY,
-            password_salt TEXT NOT NULL,
-            password_hash TEXT NOT NULL,
-            created_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS sessions(
-            token_hash TEXT PRIMARY KEY,
-            username TEXT NOT NULL,
-            csrf TEXT NOT NULL,
-            expires INTEGER NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS posts(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL,
-            summary TEXT NOT NULL DEFAULT '',
-            category TEXT NOT NULL,
-            body TEXT NOT NULL,
-            status TEXT NOT NULL CHECK(status IN ('draft','published')),
-            created_at TEXT NOT NULL,
-            updated_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS interpretations(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            target_type TEXT NOT NULL,
-            target_key TEXT NOT NULL,
-            orientation TEXT NOT NULL,
-            title TEXT NOT NULL DEFAULT '',
-            body TEXT NOT NULL,
-            updated_at TEXT NOT NULL,
-            UNIQUE(target_type,target_key,orientation)
-        );
-        CREATE TABLE IF NOT EXISTS contributions(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            target_type TEXT NOT NULL,
-            target_key TEXT NOT NULL,
-            orientation TEXT NOT NULL,
-            body TEXT NOT NULL,
-            status TEXT NOT NULL CHECK(status IN ('pending','approved','rejected')),
-            created_at TEXT NOT NULL,
-            reviewed_at TEXT
-        );
-        CREATE TABLE IF NOT EXISTS settings(
-            key TEXT PRIMARY KEY,
-            value TEXT NOT NULL,
-            updated_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS knowledge_docs(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT NOT NULL,
-            source TEXT NOT NULL DEFAULT 'NotebookLM Tử vi',
-            tags TEXT NOT NULL DEFAULT '',
-            content TEXT NOT NULL,
-            created_at TEXT NOT NULL
-        );
-        ''')
+        if db.postgres:
+            for stmt in POSTGRES_STATEMENTS:
+                db.execute(stmt)
+        else:
+            db.conn.executescript(SQLITE_SCHEMA)
 
 
 def hash_password(password: str, salt_hex: str) -> str:
     return hashlib.scrypt(password.encode('utf-8'), salt=bytes.fromhex(salt_hex), n=2**14, r=8, p=1).hex()
 
 
-
 def bootstrap_admin_from_env() -> None:
-    """Optional non-interactive owner setup for cloud hosts (e.g. Render free tier)."""
+    """Optional non-interactive owner setup for cloud hosts (e.g. Render)."""
     password = os.getenv('KZORO_ADMIN_PASSWORD', '').strip()
     if not password:
         return
@@ -368,7 +479,7 @@ def retrieve_tuvi_knowledge(query_text: str, focus: str = 'tong_quan', limit: in
         if chunk.get('id') == 'nb_framework_structure':
             score += 4.0
         if not chunk.get('builtin'):
-            score += 2.5  # Prioritize owner's custom NotebookLM additions
+            score += 2.5
         tags = [str(t).lower() for t in chunk.get('tags', [])]
         for tag in tags:
             if tag and tag in text_lower:
@@ -563,7 +674,7 @@ class ContributionPayload(BaseModel):
     target_key: str
     orientation: str = 'general'
     body: str
-    website: str = ''  # Honeypot: keep hidden from humans.
+    website: str = ''
 
 
 class ReviewPayload(BaseModel):
@@ -616,7 +727,12 @@ async def default_headers(request: Request, call_next):
 
 @app.get('/api/health')
 def health():
-    return {'ok': True, 'application': 'Kzoro Studio', 'backend': True}
+    return {
+        'ok': True,
+        'application': 'Kzoro Studio',
+        'backend': True,
+        'database': 'postgresql' if is_postgres() else 'sqlite',
+    }
 
 
 @app.get('/api/session')
@@ -664,9 +780,9 @@ def logout(request: Request, response: Response, info=Depends(require_owner_writ
 @app.get('/api/content')
 def public_content():
     with db_conn() as db:
-        posts = [dict(row) for row in db.execute('SELECT id,title,summary,category,body,created_at,updated_at FROM posts WHERE status="published" ORDER BY id DESC LIMIT 120')]
-        interpretations = [dict(row) for row in db.execute('SELECT target_type,target_key,orientation,title,body,updated_at FROM interpretations ORDER BY id')]
-        contributions = [dict(row) for row in db.execute('SELECT id,name,target_type,target_key,orientation,body,created_at FROM contributions WHERE status="approved" ORDER BY id DESC LIMIT 200')]
+        posts = [dict(row) for row in db.execute("SELECT id,title,summary,category,body,created_at,updated_at FROM posts WHERE status='published' ORDER BY id DESC LIMIT 120").fetchall()]
+        interpretations = [dict(row) for row in db.execute('SELECT target_type,target_key,orientation,title,body,updated_at FROM interpretations ORDER BY id').fetchall()]
+        contributions = [dict(row) for row in db.execute("SELECT id,name,target_type,target_key,orientation,body,created_at FROM contributions WHERE status='approved' ORDER BY id DESC LIMIT 200").fetchall()]
     return {'posts': posts, 'interpretations': interpretations, 'contributions': contributions}
 
 
@@ -768,9 +884,9 @@ async def ai_tarot_feedback(data: TarotFeedbackPayload, request: Request):
 @app.get('/api/admin/data')
 def admin_data(info=Depends(require_owner)):
     with db_conn() as db:
-        posts = [dict(row) for row in db.execute('SELECT * FROM posts ORDER BY id DESC')]
-        interpretations = [dict(row) for row in db.execute('SELECT * FROM interpretations ORDER BY id DESC')]
-        contributions = [dict(row) for row in db.execute('SELECT * FROM contributions ORDER BY id DESC')]
+        posts = [dict(row) for row in db.execute('SELECT * FROM posts ORDER BY id DESC').fetchall()]
+        interpretations = [dict(row) for row in db.execute('SELECT * FROM interpretations ORDER BY id DESC').fetchall()]
+        contributions = [dict(row) for row in db.execute('SELECT * FROM contributions ORDER BY id DESC').fetchall()]
     return {'posts': posts, 'interpretations': interpretations, 'contributions': contributions}
 
 
@@ -778,7 +894,7 @@ def admin_data(info=Depends(require_owner)):
 def get_admin_ai_config(info=Depends(require_owner)):
     cfg = get_ai_runtime_config()
     with db_conn() as db:
-        docs = [dict(r) for r in db.execute('SELECT id, title, source, tags, content, created_at FROM knowledge_docs ORDER BY id DESC')]
+        docs = [dict(r) for r in db.execute('SELECT id, title, source, tags, content, created_at FROM knowledge_docs ORDER BY id DESC').fetchall()]
     seed = load_seed_knowledge()
     return {
         'provider': cfg['provider'],
@@ -821,7 +937,7 @@ def save_admin_ai_config(data: AIConfigPayload, info=Depends(require_owner_write
                 (k, v, now),
             )
         if data.clear_api_key:
-            db.execute('DELETE FROM settings WHERE key="ai_api_key"')
+            db.execute("DELETE FROM settings WHERE key='ai_api_key'")
         elif data.api_key.strip():
             db.execute(
                 'INSERT INTO settings(key,value,updated_at) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at',
@@ -837,11 +953,10 @@ def add_knowledge_doc(data: KnowledgeDocPayload, info=Depends(require_owner_writ
     tags = normalized_field(data.tags, 'Từ khóa', 0, 240)
     content = normalized_field(data.content, 'Nội dung tri thức', 20, 12000)
     with db_conn() as db:
-        cur = db.execute(
+        doc_id = db.insert_id(
             'INSERT INTO knowledge_docs(title,source,tags,content,created_at) VALUES(?,?,?,?,?)',
             (title, source, tags, content, utc_now()),
         )
-        doc_id = cur.lastrowid
     return {'ok': True, 'id': doc_id}
 
 
@@ -859,11 +974,10 @@ def create_post(data: PostPayload, info=Depends(require_owner_write)):
     title, summary, cat, body, status = parse_post(data)
     now = utc_now()
     with db_conn() as db:
-        cursor = db.execute(
+        post_id = db.insert_id(
             'INSERT INTO posts(title,summary,category,body,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?)',
             (title, summary, cat, body, status, now, now),
         )
-        post_id = cursor.lastrowid
     return {'ok': True, 'id': post_id}
 
 
