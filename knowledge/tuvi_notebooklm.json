@@ -1,0 +1,90 @@
+{
+  "notebook_name": "Tử vi",
+  "notebook_url": "https://notebook.google.com/notebook/b096bb6b-315e-4638-9bed-f955ff76239e",
+  "sources": [
+    "Tử Vi Nghiệm Lý Toàn Thư — Thiên Lương",
+    "Tử Vi Đẩu Số Mệnh Vận Phân Tích — Từ Tăng Sinh",
+    "Tử Vi Đẩu Số Tân Biên — Vân Đằng Thái Thứ Lang",
+    "Tử Vi Đẩu Số Toàn Thư",
+    "Khung mẫu Luận giải lá số Tử Vi (NotebookLM)"
+  ],
+  "chunks": [
+    {
+      "id": "nb_framework_structure",
+      "title": "Trình tự & Cấu trúc luận giải lá số Tử Vi chuẩn",
+      "source": "Luận giải lá số Tử Vi & Mệnh Vận Phân Tích",
+      "tags": ["tổng quan", "mệnh", "thân", "cục", "ngũ hành", "tam hợp", "xung chiếu", "nhị hợp"],
+      "content": "Trình tự luận giải chuẩn gồm 4 tầng: (1) Tổng quan Âm Dương – Ngũ Hành Nạp Âm – Quan hệ Mệnh và Cục (Cục sinh Mệnh thuận hoàn cảnh; Mệnh sinh Cục phải tự lực cống hiến; Mệnh Cục đồng hành vững vàng; Mệnh khắc Cục chủ động vượt khó; Cục khắc Mệnh cần kiên nhẫn thích nghi). (2) Xét vị trí Mệnh và Thân trong 4 tam hợp vòng Thái Tuế, vòng Lộc Tồn, vòng Tràng Sinh để định tư cách và thế đứng. (3) Luận 4 cung trụ cột Mệnh – Thân – Tài Bạch – Quan Lộc kết hợp Tam hợp, Xung chiếu và Giáp cung ('Chính không bằng Chiếu, Chiếu không bằng Giáp', luôn xét đủ 5 cung liên đới). (4) Kết hợp Tam Bàn (Lá số Gốc = Thiên gieo Tượng, Đại Hạn = Địa thành Hình, Lưu Niên = Nhân thành Sự) và đưa lời khuyên thực tế, cân bằng, khách quan."
+    },
+    {
+      "id": "nb_thai_tue_vong",
+      "title": "Học thuyết Vòng Thái Tuế, Lộc Tồn & Tràng Sinh (Thiên Lương)",
+      "source": "Tử Vi Nghiệm Lý Toàn Thư — Thiên Lương",
+      "tags": ["thái tuế", "quan phù", "bạch hổ", "tuế phá", "tang môn", "điếu khách", "thiếu dương", "thiếu âm", "lộc tồn", "tràng sinh", "thiên mã", "long phượng"],
+      "content": "Ba vòng cốt lõi tạo thành Tam Tài hoạch định lá số: Thiên Can ban vòng Lộc Tồn (Thiên), Địa Chi định vòng Thái Tuế (Địa), Nạp Âm Cục định vòng Tràng Sinh (Nhân — đường dài xử thế). Vòng Thái Tuế chia 4 tam hợp: (1) Thái Tuế – Quan Phù – Bạch Hổ (luôn đi cùng Long Trì, Phượng Các, Hoa Cái): chính danh, có tư cách, nghị lực và tinh thần trách nhiệm. (2) Tuế Phá – Tang Môn – Điếu Khách (luôn có Thiên Mã, Thiên Hư): tư thế phản biện, bất mãn hiện tại, cần Thiên Mã và nghị lực để phấn đấu ngược dòng. (3) Thiếu Dương – Tử Phù – Phúc Đức (có Đào Hoa, Thiên Không): khôn khéo, nhạy bén, cần giữ chữ thiện và sự tỉnh táo. (4) Thiếu Âm – Long Đức – Trực Phù: nhu thuận, nhường nhịn, lấy đức thắng thế. Vòng Tràng Sinh chia 4 tam hợp xử thế: Sinh–Vượng–Mộ (đường hoàng vững chãi), Đới–Bệnh–Thai (thịnh suy hoàn lương), Dục–Suy–Tuyệt (tránh nóng vội), Quan–Tử–Dưỡng (giữ nề nếp, cẩn trọng)."
+    },
+    {
+      "id": "nb_menh_than_luong_nghi",
+      "title": "Quan hệ Mệnh – Thân và 6 vị trí Thân cư",
+      "source": "Tử Vi Nghiệm Lý Toàn Thư — Thiên Lương",
+      "tags": ["thân cư", "mệnh thân", "quan lộc", "tài bạch", "thiên di", "phúc đức", "phu thê"],
+      "content": "Mệnh và Thân luôn cùng thuộc âm cung hoặc dương cung, chia làm 2 nhóm lớn: (1) Mệnh Thân đồng cung, Thân cư Quan Lộc, Thân cư Tài Bạch: cùng tam hợp với Mệnh, bản thân có sự nhất quán cao giữa tính cách gốc và hành động hậu vận. (2) Thân cư Thiên Di, Thân cư Phúc Đức, Thân cư Phu Thê: khác tam hợp với Mệnh, hậu vận chịu ảnh hưởng mạnh từ môi trường bên ngoài, dòng họ/tinh thần hoặc hôn nhân; cần cân bằng giữa cái tôi và hoàn cảnh."
+    },
+    {
+      "id": "nb_bon_bo_chinh_tinh",
+      "title": "Hai phái & Bốn bộ 14 Chính tinh",
+      "source": "Tử Vi Nghiệm Lý Toàn Thư — Thiên Lương",
+      "tags": ["tử vi", "thiên phủ", "vũ khúc", "thiên tướng", "thất sát", "phá quân", "liêm trinh", "tham lang", "thiên cơ", "thái âm", "thiên đồng", "thiên lương", "cự môn", "thái dương", "chính tinh"],
+      "content": "14 chính tinh chia thành 2 phái lớn không đứng lẫn trong cùng tam hợp: Phái Dương (hành động, lãnh đạo, thực thi) gồm bộ Tử–Phủ–Vũ–Tướng (nghiêm chỉnh, điều phối, giữ nền tảng, cần Tả Hữu, Khôi Việt, Xương Khúc phụ tá mới phát huy hết) và bộ Sát–Phá–Liêm–Tham (quyết đoán, cải cách, dám làm, biến động mạnh khi đáo hạn). Phái Âm (tư tưởng, kế hoạch, tinh thần) gồm bộ Cơ–Nguyệt–Đồng–Lương (khéo léo, có trình tự, thiên về học thuật, quản trị, tham mưu, từ thiện) và bộ Cự–Nhật (ngôn ngữ, phân tích, khai sáng). Nhật Nguyệt (Thái Dương – Thái Âm) là đôi mắt của lá số: Thái Dương hợp dương cung, Thái Âm hợp âm cung, rất ưa Khoa–Quyền–Lộc–Xương–Khúc–Khôi–Việt và kỵ Kình–Đà–Hình–Kỵ che mờ."
+    },
+    {
+      "id": "nb_vo_chinh_dieu",
+      "title": "Nguyên tắc luận cung Vô Chính Diệu",
+      "source": "Tử Vi Nghiệm Lý Toàn Thư & Tân Biên",
+      "tags": ["vô chính diệu", "tuần", "triệt", "nhật nguyệt", "xung chiếu", "tam hợp"],
+      "content": "Cung Vô Chính Diệu không có chính tinh tọa thủ nên đặc biệt linh hoạt, chịu ảnh hưởng mạnh từ chính tinh ở cung Xung chiếu (mượn sao) và hai cung Tam hợp. Nếu được Nhật Nguyệt sáng chiếu, hoặc có Tuần/Triệt đóng giữ hợp cách, hoặc có Hóa Khoa, Tả Hữu, Khôi Việt nâng đỡ thì vẫn rất sáng sủa. Cần thận trọng nếu Vô Chính Diệu lại tụ nhiều sát tinh (Không Kiếp, Kình Đà, Hỏa Linh, Thiên Hình) mà thiếu cát tinh chế hóa."
+    },
+    {
+      "id": "nb_tu_hoa_phi_tinh",
+      "title": "Tứ Hóa: Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ & Quan hệ Thể–Dụng",
+      "source": "Tử Vi Đẩu Số Mệnh Vận Phân Tích — Từ Tăng Sinh",
+      "tags": ["tứ hóa", "hóa lộc", "hóa quyền", "hóa khoa", "hóa kỵ", "đại hạn", "lưu niên", "phi tinh"],
+      "content": "Tứ Hóa biểu trưng cho 4 giai đoạn biến hóa (Xuân Khoa cày bừa – Hạ Quyền chăm bón – Thu Lộc thu hoạch – Đông Kỵ cất giữ): Hóa Lộc chủ nhân duyên, tài lộc, cơ hội, hưởng thụ; Hóa Quyền chủ năng lực thực thi, quản trị, ý chí, trách nhiệm; Hóa Khoa chủ học vấn, quý nhân, danh tiếng và là đệ nhất giải thần giảm sát khí; Hóa Kỵ chủ sự ràng buộc, trắc trở, chấp niệm, cần cẩn trọng nhưng cũng tạo động lực chuyên sâu nếu biết tiết chế. Tứ Hóa năm sinh là 'tượng tĩnh' suốt đời; Tứ Hóa Đại Hạn có hiệu lực trong 10 năm; Tứ Hóa Lưu Niên kích hoạt sự kiện trong 1 năm. Khoa–Quyền–Lộc nhập/chiếu tam hợp Mệnh là cát; Hóa Kỵ xung Mệnh hoặc xung lục thân dễ gây trở ngại, bất đồng cần hóa giải bằng sự mềm mỏng và chuẩn bị kỹ."
+    },
+    {
+      "id": "nb_cach_cuc_kinh_dien",
+      "title": "Các Cách Cục kinh điển trong Tử Vi Đẩu Số",
+      "source": "Tử Vi Đẩu Số Tân Biên — Vân Đằng Thái Thứ Lang & Từ Tăng Sinh",
+      "tags": ["cách cục", "tử phủ", "nhật nguyệt", "cơ nguyệt đồng lương", "cự nhật", "tham vũ", "thạch trung ẩn ngọc", "lộc mã", "mã đầu đới kiếm", "phủ tướng"],
+      "content": "Một số cách cục tiêu biểu cần nhận diện: (1) Tử Phủ đồng cung (Dần/Thân): hai đế tinh tụ hội, cần thêm Tả Hữu/Lộc/Khoa để tránh cô thế. (2) Phủ Tướng triều viên: Thiên Phủ và Thiên Tướng hội chiếu Mệnh, chủ sự ổn định, giữ chữ tín, có quý nhân. (3) Cơ Nguyệt Đồng Lương: thích hợp công việc có kế hoạch, hệ thống, chuyên môn, tham mưu, quản lý. (4) Nhật Xuất Phù Tang (Thái Dương ở Mão), Nhật Lệ Trung Thiên (Thái Dương ở Ngọ), Nguyệt Lãng Thiên Môn (Thái Âm ở Hợi), Nguyệt Sinh Thương Hải (Thái Âm ở Tý), Nhật Nguyệt Tịnh Minh: biểu tượng cho trí tuệ sáng tỏ, danh vọng. (5) Cự Nhật đồng cung (Dần/Thân): giỏi hùng biện, ngoại giao, học thuật. (6) Tham Vũ đồng hành (Sửu/Mùi): phát muộn, có năng lực kinh doanh và tổ chức thực tế. (7) Thạch Trung Ẩn Ngọc (Cự Môn Tý/Ngọ gặp cát hóa): tài năng mài giũa qua thử thách rồi mới tỏa sáng."
+    },
+    {
+      "id": "nb_tuan_triet_sat_tinh",
+      "title": "Tác dụng của Tuần, Triệt và Lục Sát Tinh",
+      "source": "Tử Vi Nghiệm Lý Toàn Thư & Toàn Thư",
+      "tags": ["tuần", "triệt", "không kiếp", "địa không", "địa kiếp", "kình dương", "đà la", "hỏa tinh", "linh tinh", "thiên không"],
+      "content": "Tuần và Triệt là yếu tố điều tiết mạnh trên địa bàn: khi đóng ở cung có chính tinh hãm địa hoặc sát tinh có thể giúp giảm hung, hóa giải bớt xung động; ngược lại nếu đóng ở cung chính tinh miếu vượng thì làm chậm nhịp phát triển ban đầu, đòi hỏi sự bền bỉ. Lục sát tinh (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) mang tính đột biến, táo bạo và thử thách: gặp đúng cách (như Tham Lang gặp Hỏa/Linh, hoặc có Hóa Khoa, Thiên Giải, Tuần/Triệt chế hóa) có thể tạo bước ngoặt lớn; nếu thiếu chế hóa cần đặc biệt thận trọng trong quản trị rủi ro tài chính và cảm xúc."
+    },
+    {
+      "id": "nb_su_nghiep_tai_bach",
+      "title": "Luận Quan Lộc & Tài Bạch (Sự nghiệp & Tiền bạc)",
+      "source": "Tử Vi Đẩu Số Mệnh Vận Phân Tích & Tân Biên",
+      "tags": ["quan lộc", "tài bạch", "sự nghiệp", "tiền bạc", "công việc", "kinh doanh", "lộc tồn", "hóa lộc", "vũ khúc", "thiên phủ"],
+      "content": "Xem sự nghiệp phải hợp cả tam hợp Mệnh–Tài–Quan và cung Thiên Di: Mệnh là năng lực cốt lõi, Quan Lộc là môi trường hành động/học nghiệp, Tài Bạch là cách kiếm và giữ nguồn lực. Nhóm Tử Phủ Vũ Tướng hợp quản trị, tài chính, tổ chức; Sát Phá Liêm Tham hợp tiên phong, kinh doanh, kỹ thuật, đổi mới; Cơ Nguyệt Đồng Lương hợp chuyên môn, giáo dục, kế hoạch, vận hành; Cự Nhật hợp truyền thông, luật, tư vấn, giảng dạy. Nếu Tài Bạch có Hóa Kỵ, Thiên Không, Song Hao (Đại Hao/Tiểu Hao) hoặc Không Kiếp thì cần kỷ luật quản trị dòng tiền, tránh đầu tư rủi ro cao hoặc cho vay thiếu ràng buộc."
+    },
+    {
+      "id": "nb_tinh_duyen_phu_the",
+      "title": "Luận Phu Thê & Lục Thân (Tình cảm & Gia đạo)",
+      "source": "Tử Vi Nghiệm Lý Toàn Thư & Mệnh Vận Phân Tích",
+      "tags": ["phu thê", "tình duyên", "hôn nhân", "gia đạo", "hồng loan", "đào hoa", "thiên hỷ", "cô thần", "quả tú", "phúc đức"],
+      "content": "Khi luận Phu Thê cần xem song hành với cung Mệnh (tính cách bản thân), cung Phúc Đức (nền tảng tinh thần và phúc khí gia đình — xung chiếu Tài, tam hợp Phu Thê) và cung Quan Lộc (xung chiếu Phu Thê). Các sao Hồng Loan, Thiên Hỷ, Đào Hoa, Thiên Việt tăng duyên dáng và sức hút; Cô Thần, Quả Tú, Hóa Kỵ, hoặc bộ Sát Phá Tham ở Phu Thê nhắc nhở cần học cách lắng nghe, nhường nhịn và chọn thời điểm chín muồi. Cung Lục thân có Khoa–Quyền–Lộc hội chiếu chủ tình nghĩa hòa thuận; có Hóa Kỵ xung chiếu dễ bất đồng quan điểm, cần giao tiếp minh bạch."
+    },
+    {
+      "id": "nb_van_han_luu_nien",
+      "title": "Nguyên tắc luận Đại Hạn 10 năm, Tiểu Hạn & Lưu Niên",
+      "source": "Tử Vi Đẩu Số Mệnh Vận Phân Tích — Từ Tăng Sinh",
+      "tags": ["đại hạn", "tiểu hạn", "lưu niên", "lưu thái tuế", "lưu lộc tồn", "lưu thiên mã", "vận hạn", "năm xem"],
+      "content": "Luận vận hạn theo 3 tầng: (1) Lá số Gốc quyết định nền tảng và biên độ tiềm năng; (2) Đại Hạn 10 năm quyết định xu hướng chủ đạo của cả thập niên (cần xem ngũ hành cung Đại Hạn, chính tinh tọa thủ và Tứ Hóa kích hoạt); (3) Tiểu Hạn và các sao Lưu Niên (Lưu Thái Tuế, Lưu Lộc Tồn, Lưu Kình/Đà, Lưu Thiên Mã, Lưu Tứ Hóa) cho biết điểm rơi và chủ đề nổi bật trong năm đang xem. Năm gặp Lưu Lộc Tồn/Lưu Thiên Mã/Khoa Quyền Lộc thuận lợi mở rộng, dịch chuyển; năm gặp Lưu Kình/Đà, Hóa Kỵ, Tang Hổ nên ưu tiên củng cố nội lực, giữ sức khỏe và tránh quyết định nóng vội."
+    }
+  ]
+}

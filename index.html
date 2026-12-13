@@ -4,33 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0917">
-  <meta name="description" content="Kzoro — nền tảng Tử Vi, Tarot và học viện huyền học hiện đại. Lập lá số 12 cung, an chính tinh & phụ tinh, trải Tarot Rider–Waite–Smith.">
-  <title>Kzoro — Tử Vi & Tarot phiên bản huyền học hiện đại</title>
+  <meta name="theme-color" content="#080612">
+  <meta name="description" content="Kzoro — nền tảng Tử Vi AI kết hợp tri thức NotebookLM, Tarot Rider–Waite–Smith và học viện huyền học hiện đại.">
+  <title>Kzoro — Tử Vi AI, Tarot & Học Viện Huyền Học</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<div class="starfield" aria-hidden="true"></div>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
 <header class="site-header">
  <div class="container header-shell">
    <a href="#home" class="logo" data-route="home" aria-label="Kzoro Trang chủ"><span class="logo-mark">✧</span><span>Kzoro<span class="logo-dot">.</span></span></a>
-   <nav class="main-nav" id="main-nav" aria-label="Điều hướng"><a href="#home" data-route="home" class="nav-link active">Trang chủ</a><a href="#tuvi" data-route="tuvi" class="nav-link">Tử Vi</a><a href="#tarot" data-route="tarot" class="nav-link">Tarot</a><a href="#academy" data-route="academy" class="nav-link">Học viện</a><a href="#articles" data-route="articles" class="nav-link">Bài viết</a><a href="#admin" data-route="admin" class="nav-link">Studio</a></nav>
-   <div class="header-actions"><span class="header-pill"><span class="online-dot"></span> KZORO STUDIO</span><button class="menu-button" id="menu-button" aria-label="Mở menu" aria-expanded="false">☰</button></div>
+   <nav class="main-nav" id="main-nav" aria-label="Điều hướng"><a href="#home" data-route="home" class="nav-link active">Trang chủ</a><a href="#tuvi" data-route="tuvi" class="nav-link">Tử Vi AI</a><a href="#tarot" data-route="tarot" class="nav-link">Tarot</a><a href="#academy" data-route="academy" class="nav-link">Học viện</a><a href="#articles" data-route="articles" class="nav-link">Bài viết</a><a href="#admin" data-route="admin" class="nav-link">Studio</a></nav>
+   <div class="header-actions"><span class="header-pill" id="header-ai-pill"><span class="online-dot"></span> KZORO AI STUDIO</span><button class="menu-button" id="menu-button" aria-label="Mở menu" aria-expanded="false">☰</button></div>
  </div>
 </header>
 <main>
  <section id="home-view" class="view" data-view="home">
   <div class="container hero-shell">
     <div class="hero-left">
-      <div class="eyebrow"><span class="line"></span> KHÁM PHÁ HUYỀN HỌC THEO CÁCH RIÊNG</div>
+      <div class="eyebrow"><span class="line"></span> HUYỀN HỌC HIỆN ĐẠI · TÍCH HỢP AI & NOTEBOOKLM</div>
       <h1>Giải mã những<br><span>điều chưa biết.</span><br>Hiểu mình rõ hơn.</h1>
-      <p>Đằng sau mỗi vì sao và lá bài là một câu chuyện. Kzoro kết hợp <b>Tử Vi phương Đông</b>, <b>Tarot Rider–Waite–Smith</b> và lộ trình học tương tác trong một không gian huyền bí, hiện đại.</p>
-      <div class="hero-buttons"><button class="button primary" data-route="tuvi">Lập lá số Tử Vi <span>↗</span></button><button class="button outline" data-route="tarot">Khám phá Tarot <span>✦</span></button></div>
-      <div class="hero-evidence"><div class="evidence-icon">✷</div><div><strong>Khám phá · Học hỏi · Chiêm nghiệm</strong><small>Không cần tài khoản để xem · Dữ liệu sinh được tính trong trình duyệt</small></div></div>
+      <p>Đằng sau mỗi vì sao và lá bài là một câu chuyện. Kzoro kết hợp <b>Tử Vi phương Đông luận giải bằng AI</b> theo kho tri thức <b>NotebookLM</b>, <b>Tarot Rider–Waite–Smith</b> và học viện thực hành đa phương thức trong một không gian huyền bí, tinh tế.</p>
+      <div class="hero-buttons"><button class="button primary" data-route="tuvi">Lập & Luận Tử Vi AI <span>↗</span></button><button class="button outline" data-route="academy" data-course="tarot">Học Tarot chuyên sâu <span>✦</span></button></div>
+      <div class="hero-evidence"><div class="evidence-icon">✷</div><div><strong>Lập lá số chuẩn · AI kết nối NotebookLM · Flashcard 78 lá</strong><small>Không cần tài khoản để trải nghiệm · Dữ liệu được xử lý riêng tư</small></div></div>
     </div>
     <div class="hero-visual" aria-label="Trưng bày bài Rider Waite Smith Tarot"><div class="cosmic-ring ring-a"></div><div class="cosmic-ring ring-b"></div><div class="cosmic-sun">✺</div>
       <div class="hero-deck hero-card-left"><img src="assets/cards/02_High_Priestess.webp" alt="The High Priestess — Rider Waite Smith Tarot" /></div>
@@ -40,21 +41,21 @@
       <div class="visual-caption"><span class="caption-glow">●</span> THE UNIVERSE IS WITHIN YOU</div>
     </div>
   </div>
-  <div class="container metrics-strip"><div><strong>12 <span>CUNG</span></strong><small>Khung lá số Tử Vi</small></div><div><strong>14 <span>CHÍNH TINH</span></strong><small>Hệ thống an sao nền tảng</small></div><div><strong>78 <span>CARDS</span></strong><small>Rider–Waite–Smith Tarot</small></div><div><strong>02 <span>LỘ TRÌNH</span></strong><small>Học Tử Vi & Tarot</small></div></div>
+  <div class="container metrics-strip"><div><strong>12 <span>CUNG</span></strong><small>Địa bàn Tử Vi + 122 vị trí sao</small></div><div><strong>AI <span>NOTEBOOKLM</span></strong><small>Luận giải sâu theo 4 bộ kinh điển</small></div><div><strong>78 <span>FLASHCARDS</span></strong><small>Học Tarot tương tác + Case Study</small></div><div><strong>22 <span>BÀI HỌC</span></strong><small>Lộ trình Tử Vi & Tarot có hệ thống</small></div></div>
   <section class="container section-space">
     <div class="section-heading"><div><span class="section-label">✧ PICK YOUR JOURNEY</span><h2>Bạn muốn khám phá <em>điều gì?</em></h2></div><p>Hai thế giới biểu tượng, bốn cách để bắt đầu. Chọn hành trình của riêng bạn.</p></div>
     <div class="feature-grid">
-      <button class="feature-card purple" data-route="tuvi"><div class="feature-head"><span class="feature-symbol">☯</span><span class="feature-number">01 / KHÁM PHÁ</span></div><div><h3>Lá số<br>Tử Vi cá nhân</h3><p>Lập địa bàn 12 cung, an 14 chính tinh, các nhóm phụ tinh, theo dõi Đại hạn & Tiểu hạn.</p><span class="feature-action">Xem lá số <b>↗</b></span></div></button>
-      <button class="feature-card gold" data-route="tarot"><div class="feature-head"><span class="feature-symbol">✶</span><span class="feature-number">02 / CHIÊM NGHIỆM</span></div><div><h3>Trải bài Tarot<br>Rider–Waite</h3><p>Hình ảnh gốc Smith–Waite, tên lá tiếng Anh, hỗ trợ rút 1 hoặc 3 lá với 22/78 lá.</p><span class="feature-action">Rút bài <b>↗</b></span></div></button>
-      <button class="feature-card blue" data-route="academy" data-course="tuvi"><div class="feature-head"><span class="feature-symbol">☷</span><span class="feature-number">03 / HỌC TẬP</span></div><div><h3>Học Tử Vi<br>từ con số 0</h3><p>Kiến thức Can Chi, Ngũ Hành, an Mệnh, tính Cục và thực hành đọc lá số.</p><span class="feature-action">Học Tử Vi <b>↗</b></span></div></button>
-      <button class="feature-card rose" data-route="academy" data-course="tarot"><div class="feature-head"><span class="feature-symbol">☽</span><span class="feature-number">04 / HỌC TẬP</span></div><div><h3>Học Tarot<br>mỗi ngày</h3><p>Hiểu ẩn chính, ẩn phụ, các nhóm nguyên tố và kỹ thuật diễn giải theo từng bước.</p><span class="feature-action">Học Tarot <b>↗</b></span></div></button>
+      <button class="feature-card purple" data-route="tuvi"><div class="feature-head"><span class="feature-symbol">☯</span><span class="feature-number">01 / TỬ VI AI</span></div><div><h3>Lá số &<br>Luận giải AI</h3><p>Lập địa bàn 12 cung, an 14 chính tinh, phụ tinh, đại–tiểu hạn và luận giải sâu bằng AI kết hợp tri thức NotebookLM.</p><span class="feature-action">Mở Tử Vi AI <b>↗</b></span></div></button>
+      <button class="feature-card gold" data-route="tarot"><div class="feature-head"><span class="feature-symbol">✶</span><span class="feature-number">02 / CHIÊM NGHIỆM</span></div><div><h3>Trải bài Tarot<br>Rider–Waite</h3><p>Hình ảnh gốc Smith–Waite 1909 sắc nét, hỗ trợ rút 1 hoặc 3 lá cùng nhật ký chiêm nghiệm cá nhân.</p><span class="feature-action">Rút bài <b>↗</b></span></div></button>
+      <button class="feature-card rose" data-route="academy" data-course="tarot"><div class="feature-head"><span class="feature-symbol">☽</span><span class="feature-number">03 / HỌC TAROT</span></div><div><h3>Học Tarot<br>toàn diện</h3><p>12 bài giảng chuyên sâu, Flashcard lật 3D 78 lá, phòng thực hành giải bài 3 lá và bảng tra cứu biểu tượng.</p><span class="feature-action">Học Tarot <b>↗</b></span></div></button>
+      <button class="feature-card blue" data-route="academy" data-course="tuvi"><div class="feature-head"><span class="feature-symbol">☷</span><span class="feature-number">04 / HỌC TỬ VI</span></div><div><h3>Học Tử Vi<br>từ con số 0</h3><p>Kiến thức Can Chi, Ngũ Hành, an Mệnh, tính Cục, Tứ Hóa, độ sáng chính tinh và thực hành đọc lá số.</p><span class="feature-action">Học Tử Vi <b>↗</b></span></div></button>
     </div>
   </section>
-  <section class="container philosophy"><div class="philosophy-art"><div class="phi-circle">☯</div><span class="phi-label">THINK DEEPER<br>FEEL BRIGHTER</span><div class="phi-star phi-one">✦</div><div class="phi-star phi-two">✷</div></div><div class="philosophy-copy"><span class="section-label">✦ KZORO PHILOSOPHY</span><h2>Huyền học không chỉ để <em>tiên đoán.</em></h2><p>Một lá số hoặc trải bài có thể là điểm khởi đầu để bạn tìm hiểu hệ biểu tượng truyền thống, đặt câu hỏi về cuộc sống và học cách ra quyết định chủ động hơn.</p><button class="button outline" data-route="academy">Bước vào học viện <span>↗</span></button></div></section>
+  <section class="container philosophy"><div class="philosophy-art"><div class="phi-circle">☯</div><span class="phi-label">THINK DEEPER<br>FEEL BRIGHTER</span><div class="phi-star phi-one">✦</div><div class="phi-star phi-two">✷</div></div><div class="philosophy-copy"><span class="section-label">✦ KZORO PHILOSOPHY</span><h2>Huyền học không chỉ để <em>tiên đoán.</em></h2><p>Một lá số hoặc trải bài là điểm khởi đầu để bạn hiểu sâu hệ biểu tượng phương Đông – phương Tây, đặt câu hỏi đúng về cuộc sống và ra quyết định tỉnh táo, chủ động hơn.</p><button class="button outline" data-route="academy" data-course="tarot">Bước vào học viện <span>↗</span></button></div></section>
  </section>
 
  <section id="tuvi-view" class="view hidden" data-view="tuvi">
-   <div class="container page-heading"><div><span class="section-label">✧ EASTERN ASTROLOGY</span><h1>Lập lá số <em>Tử Vi.</em></h1><p>Từ giờ sinh đến 12 cung, 14 chính tinh, những nhóm phụ tinh và vòng đại – tiểu hạn. Chọn một cung để khám phá tổ hợp sao của chính bạn.</p></div><div class="page-seal">紫<br>微<span>TRADITION</span></div></div>
+   <div class="container page-heading"><div><span class="section-label">✧ EASTERN ASTROLOGY · AI + NOTEBOOKLM</span><h1>Lập & Luận <em>Tử Vi AI.</em></h1><p>Từ giờ sinh đến địa bàn 12 cung, 14 chính tinh, phụ tinh, vòng đại – tiểu hạn và công cụ luận giải AI tham chiếu trực tiếp kho tri thức từ NotebookLM của bạn.</p></div><div class="page-seal">紫<br>微<span>AI ENGINE</span></div></div>
    <div class="container astro-input-layout">
      <form id="birth-form" class="surface birth-card">
        <div class="panel-heading"><div class="panel-icon">✦</div><div><span class="section-label">BƯỚC 01</span><h2>Thông tin lá số</h2></div></div>
@@ -69,18 +70,54 @@
        <button type="submit" class="button primary full">✧ LẬP LÁ SỐ TỬ VI <span>↗</span></button>
        <p class="form-disclaimer">Cần đủ ngày/tháng/năm và giờ sinh để an sao. Quy tắc các trường phái có thể khác nhau (đặc biệt tháng nhuận và giờ Tý).</p>
      </form>
-     <div class="astro-intro surface" id="astro-summary"><div class="astro-intro-symbol">✺</div><span class="section-label">YOUR COSMIC MAP</span><h2>Địa bàn của bạn<br><em>đang chờ được mở.</em></h2><p>Nhập thông tin ở bên trái rồi nhấn lập lá số. Kzoro sẽ an các sao vào 12 cung và hiển thị phần hạn để bạn đối chiếu.</p><div class="decor-line"></div><div class="mini-orbs"><span>☼</span><span>☽</span><span>✦</span><span>☷</span></div></div>
+     <div class="astro-intro surface" id="astro-summary"><div class="astro-intro-symbol">✺</div><span class="section-label">YOUR COSMIC MAP</span><h2>Địa bàn của bạn<br><em>đang chờ được mở.</em></h2><p>Nhập thông tin ở bên trái rồi nhấn lập lá số. Kzoro sẽ an các sao vào 12 cung, hiển thị đại – tiểu hạn và sẵn sàng luận giải chuyên sâu bằng AI.</p><div class="decor-line"></div><div class="mini-orbs"><span>☼</span><span>☽</span><span>✦</span><span>☷</span></div></div>
    </div>
    <section class="container astro-results" id="astro-results">
-     <div class="section-heading astro-chart-heading"><div><span class="section-label">✧ THE TWELVE PALACES</span><h2>Địa bàn <em>12 cung.</em></h2></div><button class="button outline compact" id="print-chart" type="button">⎙ In lá số</button></div>
+     <div class="section-heading astro-chart-heading"><div><span class="section-label">✧ THE TWELVE PALACES</span><h2>Địa bàn <em>12 cung.</em></h2></div><div class="reading-actions"><button class="button primary compact" id="jump-tuvi-ai" type="button">✦ Luận giải AI</button><button class="button outline compact" id="print-chart" type="button">⎙ In lá số</button></div></div>
      <div id="chart-stats" class="chart-stats"></div>
      <div class="chart-toolbar"><div class="chart-filters" id="chart-filters"><button class="chip active" data-star-filter="all">Tất cả sao</button><button class="chip" data-star-filter="main">14 Chính tinh</button><button class="chip" data-star-filter="aux">Phụ tinh</button><button class="chip" data-star-filter="cycle">Các vòng sao</button><button class="chip" data-star-filter="year">Sao lưu năm xem</button></div><span class="filter-note">Chọn một ô để xem chi tiết</span></div>
      <div class="chart-results-grid"><div class="palace-viewport"><div id="palace-board" class="palace-board"><div class="chart-center" id="chart-center"><div class="center-sigil">✷</div><h3>LÁ SỐ KZORO</h3><span>Chưa có thông tin</span></div></div></div>
        <aside class="surface palace-details" id="palace-details"><span class="section-label">✧ THÔNG TIN CUNG</span><div class="details-symbol">☯</div><h3>Khám phá 12 cung</h3><p>Sau khi lập lá số, hãy chọn từng cung để xem các sao được an vào cung đó, cùng một số gợi ý diễn giải theo truyền thống.</p></aside>
      </div>
-     <div class="surface limit-panel"><div><span class="limit-icon">ⓘ</span><strong>Về độ chính xác & trường phái</strong></div><p>Kzoro triển khai 14 chính tinh, nhiều phụ tinh và đại/tiểu hạn theo các quy tắc được ghi rõ trong <b>docs/METHODS.md</b>. Đây là <b>engine Tử Vi thực hành có thể kiểm thử</b>, không phải tuyên bố đã bao phủ mọi sao, mọi phép lưu niên, độ sáng hoặc tất cả trường phái. Trường hợp ngày 29/30 âm, tháng nhuận và giờ Tý cận nửa đêm cần được kiểm tra kỹ.</p></div>
+
+     <!-- AI Tu Vi Interpretation Section (NotebookLM Knowledge Integrated) -->
+     <section class="surface ai-tuvi-panel" id="tuvi-ai-section">
+       <div class="ai-panel-head">
+         <div>
+           <span class="section-label">✦ AI TỬ VI · NOTEBOOKLM KNOWLEDGE ENGINE</span>
+           <h2>Luận giải lá số <em>bằng AI.</em></h2>
+           <p>Phân tích toàn diện Mệnh–Thân–Tài–Quan, Tứ Hóa, Vòng Thái Tuế và Vận hạn dựa trên kho tri thức trích xuất từ sổ tay <b>NotebookLM Tử vi</b> của bạn.</p>
+         </div>
+         <div class="ai-status-cluster">
+           <span class="ai-badge" id="tuvi-ai-status-badge"><span class="online-dot"></span> Đang kiểm tra AI...</span>
+           <a class="ai-notebook-link hidden" id="tuvi-notebook-link" href="#" target="_blank" rel="noopener noreferrer">📓 Mở NotebookLM gốc ↗</a>
+         </div>
+       </div>
+       <div class="ai-focus-bar" id="tuvi-ai-focus">
+         <button type="button" class="chip active" data-ai-focus="tong_quan">✦ Tổng quan lá số</button>
+         <button type="button" class="chip" data-ai-focus="su_nghiep">💼 Sự nghiệp & Tài chính</button>
+         <button type="button" class="chip" data-ai-focus="tinh_duyen">♡ Tình duyên & Gia đạo</button>
+         <button type="button" class="chip" data-ai-focus="van_han">⏳ Vận hạn năm xem</button>
+         <button type="button" class="chip" data-ai-focus="cung">☯ Phân tích cung đang chọn</button>
+       </div>
+       <div class="ai-question-row">
+         <textarea id="tuvi-ai-question" class="control" rows="2" maxlength="500" placeholder="Đặt câu hỏi cụ thể hơn cho AI nếu muốn (ví dụ: Năm nay có thuận lợi chuyển việc hay khởi nghiệp không?)..."></textarea>
+         <div class="ai-action-row">
+           <button type="button" class="button primary" id="run-tuvi-ai">✦ Luận giải bằng AI <span>↗</span></button>
+           <button type="button" class="button outline compact hidden" id="copy-tuvi-ai">Sao chép kết quả</button>
+           <button type="button" class="button outline compact" data-route="admin">⚙ Cấu hình API trong Studio</button>
+         </div>
+       </div>
+       <div id="tuvi-ai-loading" class="ai-loading hidden"><span class="spinner"></span><span>Đang đối chiếu 12 cung, Tứ Hóa và kho tri thức NotebookLM...</span></div>
+       <div id="tuvi-ai-result-wrap" class="ai-result-wrap hidden">
+         <div class="ai-sources-bar" id="tuvi-ai-sources"></div>
+         <div class="ai-markdown-body" id="tuvi-ai-output"></div>
+       </div>
+     </section>
+
+     <div class="surface limit-panel"><div><span class="limit-icon">ⓘ</span><strong>Về độ chính xác & trường phái</strong></div><p>Kzoro triển khai 14 chính tinh, nhiều phụ tinh và đại/tiểu hạn theo các quy tắc được ghi rõ trong <b>docs/METHODS.md</b>. Đây là <b>engine Tử Vi thực hành có thể kiểm thử</b> kết hợp tri thức từ NotebookLM, không thay thế tư vấn pháp lý, y tế hay tài chính.</p></div>
      <div class="section-heading periods-heading"><div><span class="section-label">✧ TIMING & CYCLES</span><h2>Đại hạn <em>& Tiểu hạn.</em></h2></div><p>Đại hạn chia theo chu kỳ 10 năm, Tiểu hạn hiển thị theo năm xem. Các mốc tính theo tuổi mụ truyền thống.</p></div>
-     <div id="period-overview" class="period-overview"></div><div id="decade-grid" class="decade-grid"></div><div class="surface solar-transit-note" id="solar-transit-note"><strong>✦ Luận giải theo từng năm</strong><p>Chọn năm cần xem và lập lại lá số để cập nhật các sao lưu niên. Các phương pháp luận giải khác nhau giữa các trường phái; đây là công cụ học và đối chiếu có thể chỉnh sửa phần diễn giải trong Kzoro Studio.</p></div>
+     <div id="period-overview" class="period-overview"></div><div id="decade-grid" class="decade-grid"></div><div class="surface solar-transit-note" id="solar-transit-note"><strong>✦ Luận giải theo từng năm</strong><p>Chọn năm cần xem và lập lại lá số để cập nhật các sao lưu niên, sau đó bấm <b>Luận giải AI → Vận hạn năm xem</b> để phân tích sâu theo năm đó.</p></div>
    </section>
  </section>
 
@@ -96,19 +133,91 @@
     <div class="tarot-stage" id="tarot-stage"><div class="stage-top"><span>✦ YOUR TAROT SPREAD ✦</span><h2 id="stage-title">Your cards are waiting.</h2></div><div class="tarot-deck-view" id="tarot-deck-view"><div class="tarot-back back-left"><div>✦</div></div><div class="tarot-back back-right"><div>✦</div></div><div class="tarot-back back-center"><div><span>☾</span><span class="back-txt">KZORO<br>TAROT</span><span>✦</span></div></div></div><div id="tarot-cards" class="tarot-cards"></div><p class="stage-description" id="stage-description">Tin vào trực giác và mở những lá bài của bạn.</p></div>
   </div>
   <div class="container tarot-reading hidden" id="tarot-reading"><div class="section-heading"><div><span class="section-label">✧ YOUR READING</span><h2>Thông điệp <em>từ những lá bài.</em></h2></div><div class="reading-actions"><button class="button outline compact" id="copy-reading">Sao chép</button><button class="button outline compact" id="save-reading">Lưu vào nhật ký</button></div></div><div class="reading-grid" id="reading-grid"></div><div class="reading-bottom">✦ Tarot được dùng để học biểu tượng và tự chiêm nghiệm, không phải lời tiên tri chắc chắn hay lời khuyên chuyên môn.</div></div>
-  <section class="container tarot-library"><div class="section-heading"><div><span class="section-label">✧ MEET THE DECK</span><h2>Thư viện <em>Smith–Waite.</em></h2></div><p>Xem hình và tìm hiểu ý nghĩa 78 lá bài, được chia thành Major Arcana và Minor Arcana.</p></div><div class="library-toolbar"><input id="search-tarot" class="control" placeholder="Tìm lá bài theo tên tiếng Anh..." aria-label="Tìm lá bài"><div class="chart-filters" id="library-filters"><button class="chip active" data-library-filter="major">Major Arcana</button><button class="chip" data-library-filter="all">All 78</button><button class="chip" data-library-filter="minor">Minor Arcana</button></div></div><div id="library-grid" class="library-grid"></div><div id="tarot-card-detail" class="surface tarot-card-detail hidden"></div><p class="resource-credit">Original Rider–Waite–Smith art by <strong>Pamela Colman Smith (1909)</strong>. Trang ưu tiên bản scan JPEG 720px rõ nét; có công cụ tải toàn bộ 78 ảnh gốc về máy tại <code>scripts/download_cards.py --all</code>. Ảnh WebP từ collage cũ chỉ làm dự phòng khi không có mạng.</p></section>
+  <section class="container tarot-library"><div class="section-heading"><div><span class="section-label">✧ MEET THE DECK</span><h2>Thư viện <em>Smith–Waite.</em></h2></div><p>Xem hình và tìm hiểu ý nghĩa 78 lá bài, được chia thành Major Arcana và Minor Arcana.</p></div><div class="library-toolbar"><input id="search-tarot" class="control" placeholder="Tìm lá bài theo tên tiếng Anh..." aria-label="Tìm lá bài"><div class="chart-filters" id="library-filters"><button class="chip active" data-library-filter="major">Major Arcana</button><button class="chip" data-library-filter="all">All 78</button><button class="chip" data-library-filter="minor">Minor Arcana</button></div></div><div id="library-grid" class="library-grid"></div><div id="tarot-card-detail" class="surface tarot-card-detail hidden"></div><p class="resource-credit">Original Rider–Waite–Smith art by <strong>Pamela Colman Smith (1909)</strong>. Trang ưu tiên bản scan JPEG 720px rõ nét; có công cụ tải toàn bộ 78 ảnh gốc về máy tại <code>scripts/download_cards.py --all</code>.</p></section>
   <section class="container reading-journal"><div class="section-heading"><div><span class="section-label">✧ PERSONAL NOTES</span><h2>Nhật ký <em>trải bài.</em></h2></div><button id="clear-journal" class="button outline compact">Xóa nhật ký</button></div><div id="journal-items" class="journal-items"></div></section>
  </section>
 
- <section id="academy-view" class="view hidden" data-view="academy"><div class="container page-heading"><div><span class="section-label">✧ KZORO ACADEMY</span><h1>Học huyền học. <em>Hiểu sâu hơn.</em></h1><p>Những bài học ngắn, ví dụ thực hành và câu hỏi trắc nghiệm để biến sự tò mò thành kiến thức có hệ thống.</p></div><div class="page-seal academy-seal">✐<span>LEARNING</span></div></div>
- <div class="container academy-section"><div class="academy-toolbar"><div class="segmented course-segments" id="course-tabs"><button type="button" class="segment active" data-course="tuvi">☯ Học Tử Vi</button><button type="button" class="segment" data-course="tarot">✹ Học Tarot</button></div><div class="progress-wrap"><span id="progress-label">Đã hoàn thành 0 bài</span><div class="progress-track"><div id="progress-fill"></div></div></div></div><div class="academy-grid"><div class="lesson-menu" id="lesson-menu"></div><article class="surface lesson-detail" id="lesson-detail"><span class="section-label">✧ KZORO ACADEMY</span><h2>Chọn bài học để bắt đầu</h2></article></div></div></section>
+ <section id="academy-view" class="view hidden" data-view="academy">
+  <div class="container page-heading"><div><span class="section-label">✧ KZORO ACADEMY</span><h1>Học huyền học. <em>Hiểu sâu hơn.</em></h1><p>Không chỉ dừng ở trắc nghiệm: học bài chuyên sâu kèm lá bài minh họa, luyện ghi nhớ bằng Flashcard 78 lá, thực hành giải tình huống 3 lá và tra cứu nhanh biểu tượng.</p></div><div class="page-seal academy-seal">✐<span>ACADEMY</span></div></div>
+  <div class="container academy-section">
+    <div class="academy-toolbar">
+      <div class="segmented course-segments" id="course-tabs"><button type="button" class="segment active" data-course="tuvi">☯ Học Tử Vi (10 bài)</button><button type="button" class="segment" data-course="tarot">✹ Học Tarot nâng cao</button></div>
+      <div class="progress-wrap"><span id="progress-label">Đã hoàn thành 0 bài</span><div class="progress-track"><div id="progress-fill"></div></div></div>
+    </div>
+
+    <!-- Tarot 4-Mode Sub-navigation -->
+    <div class="tarot-mode-bar hidden" id="tarot-study-modes">
+      <button type="button" class="mode-pill active" data-tarot-mode="lessons">📖 Bài giảng chuyên sâu (12 bài)</button>
+      <button type="button" class="mode-pill" data-tarot-mode="flashcards">🃏 Flashcard 78 lá</button>
+      <button type="button" class="mode-pill" data-tarot-mode="practice">✦ Phòng thực hành giải bài</button>
+      <button type="button" class="mode-pill" data-tarot-mode="reference">✧ Bảng Nguyên tố & Số học</button>
+    </div>
+
+    <!-- Pane 1: Lessons (shared by Tu Vi & Tarot) -->
+    <div class="academy-grid" id="academy-lessons-pane">
+      <div class="lesson-menu" id="lesson-menu"></div>
+      <article class="surface lesson-detail" id="lesson-detail"><span class="section-label">✧ KZORO ACADEMY</span><h2>Chọn bài học để bắt đầu</h2></article>
+    </div>
+
+    <!-- Pane 2: Tarot Flashcards 3D -->
+    <div class="tarot-lab-pane hidden" id="tarot-flashcards-pane">
+      <div class="surface flashcard-shell">
+        <div class="flashcard-top">
+          <div>
+            <span class="section-label">🃏 ACTIVE RECALL · 78 LÁ RWS</span>
+            <h3>Luyện nhớ bài Tarot bằng Flashcard</h3>
+            <p>Quan sát hình vẽ, tự gọi tên, nguyên tố và thông điệp lõi trước khi bấm lật thẻ kiểm tra.</p>
+          </div>
+          <div class="flashcard-meta">
+            <span class="flash-stat" id="flash-mastered-count">Đã thuộc: 0 / 78</span>
+          </div>
+        </div>
+        <div class="chart-filters" id="flashcard-deck-filters">
+          <button type="button" class="chip active" data-flash-filter="major">Major (22)</button>
+          <button type="button" class="chip" data-flash-filter="Wands">Wands · Lửa</button>
+          <button type="button" class="chip" data-flash-filter="Cups">Cups · Nước</button>
+          <button type="button" class="chip" data-flash-filter="Swords">Swords · Khí</button>
+          <button type="button" class="chip" data-flash-filter="Pentacles">Pentacles · Đất</button>
+          <button type="button" class="chip" data-flash-filter="all">Tất cả 78 lá</button>
+        </div>
+        <div class="flashcard-stage">
+          <div class="flashcard-3d" id="flashcard-3d" tabindex="0" role="button" aria-label="Bấm để lật thẻ Tarot">
+            <div class="flashcard-face flashcard-front" id="flashcard-front"></div>
+            <div class="flashcard-face flashcard-back" id="flashcard-back"></div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button type="button" class="button outline compact" id="flash-prev">← Lá trước</button>
+          <button type="button" class="button primary compact" id="flash-flip">↻ Lật thẻ</button>
+          <button type="button" class="button outline compact" id="flash-master">✓ Đánh dấu đã thuộc</button>
+          <button type="button" class="button outline compact" id="flash-shuffle">✧ Xáo ngẫu nhiên</button>
+          <button type="button" class="button outline compact" id="flash-next">Lá tiếp →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pane 3: Tarot Case Study Practice Lab -->
+    <div class="tarot-lab-pane hidden" id="tarot-practice-pane">
+      <div class="practice-layout">
+        <div class="lesson-menu" id="practice-case-list"></div>
+        <div class="surface practice-workspace" id="practice-workspace"></div>
+      </div>
+    </div>
+
+    <!-- Pane 4: Tarot Elements, Numerology & Courts Cheat Sheet -->
+    <div class="tarot-lab-pane hidden" id="tarot-reference-pane">
+      <div class="reference-stack" id="tarot-reference-content"></div>
+    </div>
+  </div>
+ </section>
 
  <section id="articles-view" class="view hidden" data-view="articles">
    <div class="container page-heading"><div><span class="section-label">✦ THE KZORO JOURNAL</span><h1>Bài viết <em>& tri thức.</em></h1><p>Những nghiên cứu Tử Vi, hướng dẫn Tarot và góc nhìn huyền học được chủ website biên tập, cập nhật trực tiếp qua Studio.</p></div><div class="page-seal academy-seal">✎<span>JOURNAL</span></div></div>
    <section class="container article-section"><div class="section-heading"><div><span class="section-label">✧ BÀI VIẾT CỦA KZORO</span><h2>Khám phá <em>kiến thức mới.</em></h2></div></div><div class="article-filters segmented"><button class="segment active" data-post-filter="all">Tất cả</button><button class="segment" data-post-filter="tuvi">Tử Vi</button><button class="segment" data-post-filter="tarot">Tarot</button></div><div id="public-posts" class="posts-grid"><div class="empty-panel">Kết nối máy chủ Studio để xem bài viết đã đăng.</div></div></section>
  </section>
+
  <section id="admin-view" class="view hidden" data-view="admin">
-  <div class="container page-heading"><div><span class="section-label">✦ KZORO OWNER STUDIO</span><h1>Quản trị <em>Kzoro.</em></h1><p>Đăng bài, sửa lời luận giải Tử Vi/Tarot và xét duyệt đóng góp. Chỉ chủ website được quyền xuất bản.</p></div><div class="page-seal academy-seal">✦<span>OWNER</span></div></div>
+  <div class="container page-heading"><div><span class="section-label">✦ KZORO OWNER STUDIO</span><h1>Quản trị <em>Kzoro.</em></h1><p>Đăng bài, cấu hình API AI & kho tri thức NotebookLM, sửa lời luận giải Tử Vi/Tarot và xét duyệt đóng góp.</p></div><div class="page-seal academy-seal">✦<span>OWNER</span></div></div>
   <div class="container studio-shell">
    <div id="studio-offline" class="notice-card hidden">Chức năng quản trị cần chạy máy chủ Python: <code>python server.py run</code>. Khi mở trực tiếp file HTML, phần quản trị không kết nối cơ sở dữ liệu.</div>
    <form id="admin-login" class="surface admin-login">
@@ -119,17 +228,68 @@
     <button type="submit" class="button primary full">ĐĂNG NHẬP STUDIO ↗</button><div id="admin-login-status" class="studio-message" role="status"></div>
    </form>
    <div id="admin-dashboard" class="hidden">
-    <div class="studio-toolbar"><div><span class="section-label">✧ CONTENT MANAGEMENT</span><h2>Xin chào, <span id="owner-name">owner</span>.</h2></div><button class="button outline compact" id="admin-logout">Đăng xuất</button></div>
-    <div class="studio-tabs"><button class="studio-tab active" data-studio-tab="posts">✎ Bài viết</button><button class="studio-tab" data-studio-tab="interpretations">☯ Luận giải</button><button class="studio-tab" data-studio-tab="contributions">✦ Đóng góp <span id="pending-count"></span></button></div>
+    <div class="studio-toolbar"><div><span class="section-label">✧ CONTENT & AI MANAGEMENT</span><h2>Xin chào, <span id="owner-name">owner</span>.</h2></div><button class="button outline compact" id="admin-logout">Đăng xuất</button></div>
+    <div class="studio-tabs">
+      <button class="studio-tab active" data-studio-tab="posts">✎ Bài viết</button>
+      <button class="studio-tab" data-studio-tab="interpretations">☯ Luận giải</button>
+      <button class="studio-tab" data-studio-tab="ai">✦ AI & NotebookLM</button>
+      <button class="studio-tab" data-studio-tab="contributions">✧ Đóng góp <span id="pending-count"></span></button>
+    </div>
     <section id="studio-posts" class="studio-pane"><div class="studio-columns"><form id="post-editor" class="surface studio-editor"><span class="section-label">✧ BIÊN TẬP BÀI VIẾT</span><h3 id="post-form-title">Tạo bài viết mới</h3><input type="hidden" id="post-id"><label class="field-label" for="post-title">Tiêu đề</label><input id="post-title" class="control" maxlength="160" required><label class="field-label" for="post-summary">Mô tả ngắn</label><textarea id="post-summary" class="control" rows="2" maxlength="400"></textarea><div class="fields-two"><div><label class="field-label" for="post-category">Chủ đề</label><select id="post-category" class="control"><option value="tuvi">Tử Vi</option><option value="tarot">Tarot</option><option value="general">Huyền học</option></select></div><div><label class="field-label" for="post-status">Hiển thị</label><select id="post-status" class="control"><option value="draft">Nháp</option><option value="published">Xuất bản</option></select></div></div><label class="field-label" for="post-body">Nội dung bài viết</label><textarea id="post-body" class="control studio-textarea" maxlength="15000" rows="11" required placeholder="Viết nội dung của bạn..."></textarea><div class="studio-button-row"><button type="submit" class="button primary">Lưu bài viết</button><button type="button" class="button outline" id="post-reset">Tạo mới</button></div><p class="form-disclaimer">Nội dung được hiển thị dạng văn bản an toàn, giữ nguyên xuống dòng.</p></form><div class="surface studio-collection"><span class="section-label">✧ DANH SÁCH BÀI VIẾT</span><h3>Đã tạo và bản nháp</h3><div id="admin-post-list" class="editor-items"></div></div></div></section>
     <section id="studio-interpretations" class="studio-pane hidden"><div class="studio-columns"><form id="interpretation-editor" class="surface studio-editor"><span class="section-label">✧ BIÊN TẬP LUẬN GIẢI</span><h3>Chỉnh sửa ý nghĩa lá bài và sao/cung</h3><label class="field-label" for="interp-type">Nhóm luận giải</label><select id="interp-type" class="control"><option value="tarot">Tarot — từng lá</option><option value="palace">Tử Vi — từng cung</option><option value="star">Tử Vi — từng sao</option><option value="pair">Tử Vi — tổ hợp Cung | Sao</option></select><label class="field-label" for="interp-key">Đối tượng</label><select id="interp-key" class="control"></select><input id="interp-key-custom" class="control hidden" maxlength="100" placeholder="Ví dụ: Mệnh|Tử Vi"><label class="field-label" for="interp-orientation">Chiều luận giải</label><select id="interp-orientation" class="control"><option value="upright">Upright · Xuôi</option><option value="reversed">Reversed · Ngược</option></select><label class="field-label" for="interp-title">Tiêu đề (tùy chọn)</label><input id="interp-title" class="control" maxlength="160" placeholder="Ví dụ: Năng lượng của The Fool"><label class="field-label" for="interp-body">Lời luận giải mới</label><textarea id="interp-body" class="control studio-textarea" rows="9" maxlength="10000" required placeholder="Lời luận giải bạn tự biên soạn sẽ thay phần mặc định..."></textarea><button type="submit" class="button primary full">Lưu luận giải</button><p class="form-disclaimer">Lưu sẽ thay nội dung luận giải mặc định khi người dùng xem đúng lá bài/cung/sao. Dữ liệu được lưu vào SQLite.</p></form><div class="surface studio-collection"><span class="section-label">✧ CÁC LUẬN GIẢI ĐÃ CHỈNH</span><h3>Thư viện biên tập</h3><div id="admin-interpretations" class="editor-items"></div></div></div></section>
+
+    <!-- New Tab: AI API & NotebookLM Knowledge Manager -->
+    <section id="studio-ai" class="studio-pane hidden">
+      <div class="studio-columns">
+        <form id="ai-config-form" class="surface studio-editor">
+          <span class="section-label">✦ AI ENGINE CONFIGURATION</span>
+          <h3>Cấu hình API AI & Liên kết NotebookLM</h3>
+          <p class="form-disclaimer" style="margin-top:0">API Key được lưu bảo mật phía máy chủ SQLite (hoặc qua biến môi trường <code>GEMINI_API_KEY</code>), không bao giờ gửi về trình duyệt khách.</p>
+          <div class="fields-two">
+            <div><label class="field-label" for="ai-provider">Nhà cung cấp AI</label><select id="ai-provider" class="control"><option value="gemini">Google Gemini API</option><option value="openai">OpenAI / OpenRouter / Tương thích</option></select></div>
+            <div><label class="field-label" for="ai-model">Tên Model</label><input id="ai-model" class="control" value="gemini-2.5-flash" placeholder="gemini-2.5-flash"></div>
+          </div>
+          <div id="ai-baseurl-wrap" class="hidden"><label class="field-label" for="ai-base-url">Base URL (chuẩn OpenAI)</label><input id="ai-base-url" class="control" value="https://api.openai.com/v1" placeholder="https://api.openai.com/v1"></div>
+          <label class="field-label" for="ai-api-key">API Key <span id="ai-key-status" class="key-badge"></span></label>
+          <input id="ai-api-key" class="control" type="password" autocomplete="off" placeholder="Dán API Key mới (để trống nếu giữ nguyên key cũ)">
+          <label class="check-line"><input type="checkbox" id="ai-clear-key"> Xóa API Key đã lưu trong SQLite</label>
+          <div class="fields-two">
+            <div><label class="field-label" for="ai-notebook-name">Tên NotebookLM</label><input id="ai-notebook-name" class="control" value="Tử vi"></div>
+            <div><label class="field-label" for="ai-notebook-url">Liên kết NotebookLM</label><input id="ai-notebook-url" class="control" placeholder="https://notebook.google.com/notebook/..."></div>
+          </div>
+          <label class="field-label" for="ai-extra-instructions">Phong cách / chỉ dẫn bổ sung cho AI (tùy chọn)</label>
+          <textarea id="ai-extra-instructions" class="control" rows="3" maxlength="2000" placeholder="Ví dụ: Luận theo văn phong điềm đạm, ưu tiên học phái Thiên Lương và Phi Tinh Tứ Hóa..."></textarea>
+          <button type="submit" class="button primary full">Lưu cấu hình AI ↗</button>
+        </form>
+
+        <div class="surface studio-collection">
+          <span class="section-label">📓 NOTEBOOKLM KNOWLEDGE BASE (RAG)</span>
+          <h3>Kho tri thức Tử Vi</h3>
+          <p class="form-disclaimer" style="margin-top:0" id="kb-seed-summary">Đã tích hợp sẵn 11 mục tri thức trích xuất từ NotebookLM "Tử vi" của bạn.</p>
+          <form id="kb-add-form" class="kb-add-form">
+            <label class="field-label" for="kb-title">Thêm ghi chú / đoạn trích từ NotebookLM</label>
+            <input id="kb-title" class="control" maxlength="160" placeholder="Tiêu đề (ví dụ: Cách luận Phá Quân tại cung Mệnh)" required>
+            <div class="fields-two">
+              <div><label class="field-label" for="kb-source">Nguồn sách / ghi chú</label><input id="kb-source" class="control" maxlength="120" value="NotebookLM Tử vi"></div>
+              <div><label class="field-label" for="kb-tags">Từ khóa kích hoạt (phẩy)</label><input id="kb-tags" class="control" maxlength="240" placeholder="phá quân, mệnh, sát phá tham"></div>
+            </div>
+            <label class="field-label" for="kb-content">Nội dung tri thức</label>
+            <textarea id="kb-content" class="control" rows="4" maxlength="12000" placeholder="Dán đoạn tóm tắt hoặc nguyên tắc luận từ NotebookLM vào đây..." required></textarea>
+            <button type="submit" class="button outline compact" style="margin-top:12px">+ Nạp vào Kho Tri Thức AI</button>
+          </form>
+          <div class="details-subhead" style="margin-top:20px">TRI THỨC TÙY CHỈNH ĐÃ NẠP</div>
+          <div id="admin-kb-list" class="editor-items"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="studio-contributions" class="studio-pane hidden"><div class="surface studio-collection"><span class="section-label">✧ COMMUNITY REVIEW</span><h3>Kiểm duyệt đóng góp</h3><p>Mỗi đóng góp của người đọc sẽ ở trạng thái <b>chờ duyệt</b>. Chỉ đóng góp được bạn chấp nhận mới hiển thị công khai.</p><div id="admin-contributions" class="editor-items"></div></div></section>
     <div id="studio-status" class="studio-message" role="status"></div>
    </div>
   </div>
  </section>
 </main>
-<footer class="footer"><div class="container footer-layout"><div class="footer-brand"><a href="#home" class="logo" data-route="home"><span class="logo-mark">✧</span><span>Kzoro<span class="logo-dot">.</span></span></a><p>Huyền học phương Đông gặp gỡ nghệ thuật Tarot. Một không gian khám phá, học hỏi và phản chiếu bản thân.</p></div><div><h3>KHÁM PHÁ</h3><a href="#tuvi" data-route="tuvi">Lập lá số Tử Vi</a><a href="#tarot" data-route="tarot">Rút Tarot</a></div><div><h3>HỌC HỎI</h3><a href="#academy" data-route="academy" data-course="tuvi">Học Tử Vi</a><a href="#academy" data-route="academy" data-course="tarot">Học Tarot</a></div><div><h3>NGUỒN & GHI CHÚ</h3><p>Sách <i>Tử Vi thực hành</i> (tài liệu bạn gửi), Pamela Colman Smith 1909 và các tài liệu đối chiếu trong project.</p></div></div><div class="container footer-bottom"><span>© 2026 Kzoro Studio · Made for curious minds.</span><span>Biểu tượng & nội dung mang tính tham khảo văn hóa — không thay thế tư vấn y tế, pháp lý, tài chính.</span></div></footer>
+<footer class="footer"><div class="container footer-layout"><div class="footer-brand"><a href="#home" class="logo" data-route="home"><span class="logo-mark">✧</span><span>Kzoro<span class="logo-dot">.</span></span></a><p>Huyền học phương Đông gặp gỡ nghệ thuật Tarot & trí tuệ nhân tạo. Không gian khám phá, học tập và chiêm nghiệm hiện đại.</p></div><div><h3>KHÁM PHÁ</h3><a href="#tuvi" data-route="tuvi">Lập & Luận Tử Vi AI</a><a href="#tarot" data-route="tarot">Rút Tarot RWS</a></div><div><h3>HỌC VIỆN</h3><a href="#academy" data-route="academy" data-course="tarot">Học Tarot toàn diện</a><a href="#academy" data-route="academy" data-course="tuvi">Học Tử Vi từ đầu</a></div><div><h3>NGUỒN & TRI THỨC</h3><p>Sách <i>Tử Vi Nghiệm Lý</i>, <i>Mệnh Vận Phân Tích</i>, <i>Tử Vi Đẩu Số Tân Biên</i> (NotebookLM), Pamela Colman Smith 1909.</p></div></div><div class="container footer-bottom"><span>© 2026 Kzoro Studio · Made for curious minds.</span><span>Biểu tượng & luận giải AI mang tính tham khảo học thuật/văn hóa — không thay thế tư vấn y tế, pháp lý, tài chính.</span></div></footer>
 <dialog id="contribute-dialog" class="contribute-dialog"><form id="contribute-form" method="dialog"><div class="dialog-head"><span class="section-label">✧ COMMUNITY KNOWLEDGE</span><button type="button" id="close-contribute" aria-label="Đóng">✕</button></div><h2>Đóng góp luận giải</h2><p>Chia sẻ cách hiểu hoặc kinh nghiệm của bạn. Nội dung sẽ được chủ Kzoro duyệt trước khi hiển thị công khai.</p><div class="contribute-target" id="contribute-target-label"></div><input type="hidden" id="contribute-type"><input type="hidden" id="contribute-key"><input type="hidden" id="contribute-orientation"><label class="field-label" for="contribute-name">Tên hiển thị</label><input id="contribute-name" class="control" maxlength="60" required><label class="field-label" for="contribute-body">Nội dung đóng góp</label><textarea id="contribute-body" class="control" rows="7" maxlength="2400" required placeholder="Hãy mô tả rõ và tôn trọng các quan điểm khác nhau..."></textarea><input id="contribute-website" class="honeyfield" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="button primary full" type="submit">Gửi đóng góp để duyệt ↗</button><div id="contribute-status" class="studio-message" role="status"></div></form></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="js/astro.js"></script><script src="js/tarot-data.js"></script><script src="js/academy.js"></script><script src="js/app.js"></script><script src="js/content.js"></script>
 </body></html>

@@ -84,3 +84,67 @@ def test_same_origin_check(client):
     csrf=login(client)
     payload={'title':'Bài thử nghiệm','summary':'','category':'tuvi','body':'Một nội dung đủ dài để ghi lại.','status':'published'}
     assert client.post('/api/admin/posts',json=payload,headers={**csrf,'Origin':'https://attacker.example'}).status_code==403
+
+
+def test_ai_status_and_offline_tuvi_interpret(client, monkeypatch):
+    monkeypatch.delenv('GEMINI_API_KEY', raising=False)
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    monkeypatch.delenv('AI_API_KEY', raising=False)
+    assert client.get('/knowledge/tuvi_notebooklm.json').status_code == 404
+    status = client.get('/api/ai/status').json()
+    assert status['configured'] is False
+    assert status['knowledge_count'] >= 10
+    sample_chart = {
+        'personName': 'Kiểm thử',
+        'gender': 'female',
+        'day': 12, 'month': 5, 'year': 1979, 'isLeap': False,
+        'yearName': 'Kỷ Mùi', 'hourChi': 'Dần',
+        'menhChi': 'Thìn', 'menhElement': 'Thổ',
+        'thanChi': 'Ngọ', 'thanCu': 'Quan Lộc',
+        'napAmElement': 'Hỏa', 'cucName': 'Mộc Tam Cục',
+        'relation': 'Cục sinh Mệnh', 'viewYear': 2026, 'age': 48,
+        'majorSummary': '43–52 tuổi tại cung Tài Bạch',
+        'minorSummary': 'Cung Quan Lộc (Ngọ)',
+        'palaces': [
+            {'name': 'Mệnh', 'chi': 'Thìn', 'element': 'Thổ', 'isMenh': True, 'isThan': False, 'isMinor': False, 'decadeRange': '3–12', 'mainStars': ['Thiên Cơ (Miếu)'], 'hoaStars': ['Hóa Khoa'], 'voidStars': [], 'auxStars': ['Tả Phụ'], 'yearStars': []},
+            {'name': 'Quan Lộc', 'chi': 'Ngọ', 'element': 'Hỏa', 'isMenh': False, 'isThan': True, 'isMinor': True, 'decadeRange': '23–32', 'mainStars': ['Thái Dương (Vượng)'], 'hoaStars': [], 'voidStars': [], 'auxStars': [], 'yearStars': ['Lưu Thái Tuế']}
+        ]
+    }
+    res = client.post('/api/ai/tuvi-interpret', json={'chart': sample_chart, 'focus': 'tong_quan', 'palace_name': 'Mệnh', 'question': ''})
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body['ok'] is True
+    assert body['configured'] is False
+    assert len(body['sources']) >= 3
+    assert 'Kỷ Mùi' in body['interpretation']
+
+
+def test_admin_ai_config_and_knowledge_crud(client):
+    assert client.get('/api/admin/ai-config').status_code == 401
+    csrf = login(client)
+    save_res = client.post('/api/admin/ai-config', json={
+        'provider': 'gemini',
+        'model': 'gemini-2.5-flash',
+        'base_url': 'https://api.openai.com/v1',
+        'api_key': 'AIzaSyTestSecretKey123456',
+        'clear_api_key': False,
+        'notebooklm_name': 'Tử vi',
+        'notebooklm_url': 'https://notebook.google.com/notebook/b096bb6b-315e-4638-9bed-f955ff76239e',
+        'extra_instructions': 'Luận theo học phái Thiên Lương.'
+    }, headers=csrf)
+    assert save_res.status_code == 200, save_res.text
+    cfg = client.get('/api/admin/ai-config').json()
+    assert cfg['configured'] is True
+    assert 'AIzaSyTestSecretKey123456' not in str(cfg)
+    assert cfg['masked_key'].startswith('AIza')
+    kb_res = client.post('/api/admin/knowledge', json={
+        'title': 'Ghi chú Phá Quân thủ Mệnh',
+        'source': 'NotebookLM Tử vi',
+        'tags': 'phá quân, mệnh',
+        'content': 'Phá Quân là sao tiên phong cải cách, hợp môi trường đổi mới nhưng cần cát tinh chế hóa.'
+    }, headers=csrf)
+    assert kb_res.status_code == 200, kb_res.text
+    doc_id = kb_res.json()['id']
+    assert len(client.get('/api/admin/ai-config').json()['knowledge_docs']) == 1
+    assert client.delete(f'/api/admin/knowledge/{doc_id}', headers=csrf).status_code == 200
+    assert len(client.get('/api/admin/ai-config').json()['knowledge_docs']) == 0

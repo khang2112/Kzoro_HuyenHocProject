@@ -70,3 +70,165 @@
 @media print{.contribute-trigger,.community-notes,#admin-view,#articles-view,.studio-shell{display:none!important}}
 
 .post-expanded p{line-height:1.95;margin:8px 0}.post-expanded h2{font:600 28px var(--heading);color:#f2d49f;margin:20px 0 8px}.post-expanded h3{font:600 23px var(--heading);color:#e6c798;margin:16px 0 8px}.post-expanded h4{font-size:13px;color:#edd5b3;margin:12px 0 7px}.post-bullet{padding:2px 0 2px 12px;color:#ead8e4}
+
+
+/* ---------- Celestial Luxury Visual Upgrade (v2) ---------- */
+:root{
+  --bg:#070511;
+  --surface:#141024;
+  --surface2:#1c1630;
+  --stroke:rgba(232,198,139,.16);
+  --gold:#f0cf92;
+  --gold-deep:#c49b5a;
+}
+body{
+  background:radial-gradient(ellipse at 20% 0%,#191130 0%,#090716 48%,#06040d 100%);
+}
+.starfield{
+  position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:.45;
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 22%,#f5dfa8 99%,transparent),
+    radial-gradient(1px 1px at 34% 68%,#c9b3f5 99%,transparent),
+    radial-gradient(1.5px 1.5px at 56% 18%,#ffffff 99%,transparent),
+    radial-gradient(1px 1px at 78% 42%,#f5dfa8 99%,transparent),
+    radial-gradient(1.3px 1.3px at 88% 76%,#b99df0 99%,transparent),
+    radial-gradient(1px 1px at 22% 84%,#ffffff 99%,transparent),
+    radial-gradient(1.2px 1.2px at 66% 88%,#f2d49b 99%,transparent);
+  background-size:460px 460px;
+}
+.ambient-three{width:520px;height:520px;bottom:-220px;left:35%;background:#3a204e;opacity:.26}
+.site-header{background:rgba(9,7,20,.78);border-bottom:1px solid rgba(240,207,146,.14);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.surface{
+  background:linear-gradient(150deg,rgba(31,24,50,.92),rgba(17,14,30,.95));
+  border:1px solid rgba(232,198,139,.16);
+  backdrop-filter:blur(12px);
+  box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.button.primary{
+  background:linear-gradient(135deg,#f6dda8 0%,#d7ae6c 55%,#b98a47 100%);
+  color:#1f1428;
+  box-shadow:0 12px 32px rgba(215,174,108,.28);
+}
+.button.primary:hover{box-shadow:0 16px 38px rgba(240,207,146,.42)}
+.online-dot.ready{background:#7ee6a6;box-shadow:0 0 12px #7ee6a6}
+.feature-card{border-color:rgba(240,207,146,.22)}
+.feature-card:hover{border-color:rgba(240,207,146,.52);box-shadow:0 28px 54px rgba(5,2,14,.62)}
+.lesson-detail p,.lesson-detail li{font-size:13.5px;color:#ccc2dc;line-height:1.95}
+.lesson-subtitle{color:var(--gold)!important;font-size:12px!important;letter-spacing:.4px;margin-top:-6px!important}
+
+/* ---------- AI Tu Vi & NotebookLM Panel ---------- */
+.ai-tuvi-panel{margin-top:26px;padding:32px;border-color:rgba(240,207,146,.28);background:linear-gradient(145deg,rgba(38,28,62,.95),rgba(19,14,34,.96))}
+.ai-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.ai-panel-head h2{font:600 clamp(30px,3.2vw,44px)/1.08 var(--heading);margin:10px 0 8px}
+.ai-panel-head h2 em{font-style:normal;color:var(--gold)}
+.ai-panel-head p{max-width:650px;color:#bfb3d1;font-size:13px;line-height:1.85;margin:0}
+.ai-status-cluster{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid rgba(240,207,146,.28);background:rgba(24,18,40,.9);color:#efe0be}
+.ai-badge.ready{border-color:rgba(126,230,166,.45);color:#bdf3d0}
+.ai-badge.ready .online-dot{background:#7ee6a6;box-shadow:0 0 10px #7ee6a6}
+.ai-badge.pending{border-color:rgba(240,207,146,.4);color:#f3d8a3}
+.ai-badge.offline{border-color:rgba(255,160,150,.35);color:#ffbdb6}
+.ai-notebook-link{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#d6c0f7;background:rgba(125,92,190,.18);border:1px solid rgba(173,147,248,.35);padding:7px 13px;border-radius:999px;transition:all .2s}
+.ai-notebook-link:hover{background:rgba(125,92,190,.34);color:#fff;border-color:var(--gold)}
+.ai-focus-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ai-question-row{display:flex;flex-direction:column;gap:12px}
+.ai-action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ai-loading{display:flex;align-items:center;gap:12px;margin-top:20px;padding:18px 20px;border-radius:14px;background:rgba(240,207,146,.07);border:1px dashed rgba(240,207,146,.32);color:#f2ddb0;font-size:13px}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(240,207,146,.25);border-top-color:var(--gold);animation:kzSpin .8s linear infinite;flex:0 0 18px}
+@keyframes kzSpin{to{transform:rotate(360deg)}}
+.ai-result-wrap{margin-top:22px;padding:24px 26px;border-radius:18px;background:rgba(12,9,22,.78);border:1px solid rgba(240,207,146,.24)}
+.ai-sources-bar{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid rgba(218,206,244,.14)}
+.sources-label{font-size:11px;color:#d5c6e6;margin-bottom:10px}
+.sources-label b{color:var(--gold)}
+.source-chips{display:flex;flex-wrap:wrap;gap:7px}
+.source-chip{font-size:10px;font-weight:600;color:#e7d5ff;background:rgba(136,102,204,.18);border:1px solid rgba(173,147,248,.28);border-radius:999px;padding:4px 10px}
+.ai-markdown-body h2,.ai-markdown-body h3{font:600 25px/1.2 var(--heading);color:#f5dba8;margin:20px 0 8px}
+.ai-markdown-body h2:first-child,.ai-markdown-body h3:first-child{margin-top:0}
+.ai-markdown-body h4{font-size:14px;color:#e8d3ff;margin:14px 0 6px}
+.ai-markdown-body p{font-size:13.5px;line-height:1.92;color:#d5cce4;margin:8px 0}
+.ai-markdown-body strong{color:#fff0d1}
+.ai-markdown-body .post-bullet{font-size:13.5px;line-height:1.9;color:#d5cce4;padding:3px 0 3px 14px}
+
+/* ---------- Upgraded Tarot Academy (4 Modes, 3D Flashcards, Practice Lab, Reference) ---------- */
+.tarot-mode-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;padding:8px;border-radius:16px;background:rgba(20,16,36,.85);border:1px solid rgba(232,198,139,.18)}
+.mode-pill{border:1px solid transparent;background:transparent;color:#b8accb;font-size:12px;font-weight:700;padding:11px 16px;border-radius:11px;transition:all .2s}
+.mode-pill:hover{color:#fff;background:rgba(255,255,255,.04)}
+.mode-pill.active{background:linear-gradient(135deg,rgba(240,207,146,.2),rgba(145,109,212,.22));border-color:rgba(240,207,146,.45);color:#fce3b2;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+.lesson-card-gallery{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 22px}
+.lesson-mini-card{width:122px;background:rgba(15,12,26,.8);border:1px solid rgba(240,207,146,.22);border-radius:12px;padding:8px;text-align:center;transition:transform .2s,border-color .2s}
+.lesson-mini-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.lesson-mini-art img{width:100%;aspect-ratio:224/384;object-fit:cover;border-radius:6px;display:block}
+.lesson-mini-card strong{display:block;font:600 14px/1.15 var(--heading);color:#f7e2b8;margin-top:8px}
+.lesson-mini-card small{display:block;font-size:9px;color:#a99bc0;margin-top:2px}
+.lesson-practice-box{margin:24px 0;padding:18px 22px;border-radius:15px;background:linear-gradient(135deg,rgba(126,92,194,.16),rgba(240,207,146,.08));border:1px solid rgba(240,207,146,.28)}
+.lesson-practice-box p{margin:8px 0 0;color:#e6dcf4;font-size:13px;line-height:1.9}
+
+/* 3D Flashcards */
+.flashcard-shell{padding:32px}
+.flashcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.flashcard-top h3{font:600 34px/1.1 var(--heading);margin:8px 0 6px;color:#f7e4be}
+.flashcard-top p{margin:0;font-size:13px;color:#b7abc9}
+.flash-stat{display:inline-block;padding:9px 15px;border-radius:999px;background:rgba(240,207,146,.12);border:1px solid rgba(240,207,146,.32);color:#f7dca5;font-size:12px;font-weight:700}
+.flashcard-stage{display:flex;justify-content:center;padding:28px 0;perspective:1200px}
+.flashcard-3d{width:min(360px,100%);min-height:470px;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.22,1,.36,1);cursor:pointer}
+.flashcard-3d.flipped{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:1px solid rgba(240,207,146,.35);background:linear-gradient(155deg,#251b3b,#141022);box-shadow:0 24px 60px rgba(0,0,0,.5);padding:22px;display:flex;flex-direction:column}
+.flashcard-front{align-items:center;justify-content:space-between}
+.flash-art{width:210px;aspect-ratio:224/384;border-radius:10px;overflow:hidden;border:4px solid #c5a26d;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.flash-art img{width:100%;height:100%;object-fit:cover;display:block}
+.flash-front-foot{text-align:center;margin-top:12px}
+.flash-front-foot small{display:block;color:#b7a9cb;font-size:11px;margin-top:4px}
+.flashcard-back{transform:rotateY(180deg);justify-content:center;gap:10px;overflow-y:auto}
+.flashcard-back h3{font:600 32px/1.1 var(--heading);color:#f7dfa9;margin:4px 0 8px}
+.flash-block{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 13px}
+.flash-block b{display:block;font-size:11px;color:#f0cf92;margin-bottom:4px}
+.flash-block p{margin:0;font-size:12px;line-height:1.75;color:#d8cee6}
+.flash-reflect{margin:6px 0 0;padding:10px 12px;border-left:2px solid var(--gold);font-size:12px;color:#ead7b3;font-style:italic}
+.flashcard-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* Practice Lab */
+.practice-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+.practice-workspace{padding:32px}
+.practice-workspace h3{font:600 34px/1.12 var(--heading);color:#f7e4be;margin:10px 0 12px}
+.practice-cards-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:22px 0;padding:22px;border-radius:16px;background:radial-gradient(circle at center,rgba(62,45,88,.45),rgba(17,13,29,.85));border:1px solid rgba(240,207,146,.18)}
+
+/* Reference Sheet */
+.reference-stack{display:flex;flex-direction:column;gap:20px}
+.ref-panel{padding:28px}
+.ref-panel h3{font:600 32px/1.12 var(--heading);color:#f7e4be;margin:8px 0 18px}
+.elements-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.element-card{border-radius:16px;padding:18px;border:1px solid rgba(255,255,255,.12);background:rgba(20,16,34,.85)}
+.element-card.fire{border-color:rgba(245,158,108,.4);background:linear-gradient(155deg,rgba(82,37,24,.55),rgba(22,16,32,.9))}
+.element-card.water{border-color:rgba(116,185,235,.4);background:linear-gradient(155deg,rgba(23,54,84,.55),rgba(22,16,32,.9))}
+.element-card.air{border-color:rgba(196,174,248,.4);background:linear-gradient(155deg,rgba(56,42,92,.55),rgba(22,16,32,.9))}
+.element-card.earth{border-color:rgba(146,209,154,.4);background:linear-gradient(155deg,rgba(31,66,46,.55),rgba(22,16,32,.9))}
+.el-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.el-head span{font-size:26px;color:var(--gold)}
+.el-head strong{font:600 22px var(--heading);color:#fff2d8}
+.element-card small{display:block;font-size:11px;color:#e6cfa4;margin-bottom:10px}
+.element-card p{font-size:12px;line-height:1.75;color:#cfc5de;margin:6px 0}
+.ref-two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.num-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.num-item{background:rgba(15,12,26,.78);border:1px solid rgba(232,198,139,.16);border-radius:12px;padding:12px 14px}
+.num-item strong{display:block;font:600 18px var(--heading);color:#f5da9f}
+.num-item span{display:block;font-size:12px;color:#c7bcd8;margin-top:3px;line-height:1.6}
+
+/* Studio AI Badges */
+.key-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700}
+.key-badge.ok{background:rgba(126,230,166,.16);color:#9bf0ba;border:1px solid rgba(126,230,166,.35)}
+.key-badge.empty{background:rgba(240,207,146,.12);color:#e9cc94;border:1px solid rgba(240,207,146,.3)}
+.kb-add-form{padding:16px;border-radius:14px;background:rgba(14,11,25,.75);border:1px solid rgba(232,198,139,.16);margin-top:14px}
+
+@media(max-width:960px){
+  .elements-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ref-two-col,.practice-layout{grid-template-columns:1fr}
+  .ai-status-cluster{align-items:flex-start}
+}
+@media(max-width:620px){
+  .elements-grid,.num-grid{grid-template-columns:1fr}
+  .ai-tuvi-panel,.flashcard-shell,.practice-workspace,.ref-panel{padding:20px}
+  .flashcard-3d{min-height:430px}
+  .flash-art{width:170px}
+}
+@media print{.ai-tuvi-panel,.starfield{display:none!important}}

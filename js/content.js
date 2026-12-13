@@ -1,4 +1,4 @@
-/* Kzoro Studio content client. The server is the authority for permissions; the browser only renders. */
+/* Kzoro Studio content & AI client. The server is the authority for permissions; the browser only renders. */
 (function(root){
 'use strict';
 const A=root.KzoroAstro;
@@ -8,6 +8,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const prose=s=>esc(s).replace(/\r?\n/g,'<br>');
 let data={posts:[],interpretations:[],contributions:[]};
 let adminData={posts:[],interpretations:[],contributions:[]};
+let aiConfigData=null;
+let aiState={configured:false,provider:'gemini',model:'gemini-2.5-flash',notebooklm_name:'Tử vi',notebooklm_url:'',knowledge_count:0,seed_sources:[]};
 let session={authenticated:false,csrf:null,username:null};
 let serverOnline=false;
 let articleFilter='all';
@@ -18,7 +20,7 @@ async function api(path,opts={}){
     settings.headers['Content-Type']='application/json';
     settings.body=JSON.stringify(opts.body);
   }
-  if(opts.method && !['GET','HEAD'].includes(opts.method.toUpperCase()) && path.startsWith('/api/admin/') || (path==='/api/logout')){
+  if((opts.method && !['GET','HEAD'].includes(opts.method.toUpperCase()) && path.startsWith('/api/admin/')) || (path==='/api/logout')){
     settings.headers['x-kzoro-csrf']=session.csrf||'';
   }
   let res;
@@ -42,19 +44,26 @@ function approvedMarkup(type,key,orientation='general'){
 function notifyUpdate(){root.dispatchEvent(new Event('kzoro-content-updated'));}
 
 function formatArticle(body){
-  // Escape first; only then add a small safe subset of Markdown styling.
   const lines=String(body||'').split(/\r?\n/);
   return lines.map(line=>{
-    const x=esc(line).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    const trimmed=line.trim();
+    const x=esc(trimmed)
+      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+      .replace(/`([^`]+)`/g,'<code>$1</code>');
+    if(x.startsWith('#### '))return `<h4>${x.slice(5)}</h4>`;
     if(x.startsWith('### '))return `<h4>${x.slice(4)}</h4>`;
     if(x.startsWith('## '))return `<h3>${x.slice(3)}</h3>`;
     if(x.startsWith('# '))return `<h2>${x.slice(2)}</h2>`;
-    if(x.startsWith('- '))return `<div class="post-bullet">• ${x.slice(2)}</div>`;
-    return `<p>${x||'&nbsp;'}</p>`;
+    if(x.startsWith('- ')||x.startsWith('* '))return `<div class="post-bullet">✦ ${x.slice(2)}</div>`;
+    if(/^\d+\.\s/.test(x))return `<div class="post-bullet">${x}</div>`;
+    return x?`<p>${x}</p>`:'';
   }).join('');
 }
+
 function renderPosts(){
   const target=$('public-posts');
+  if(!target)return;
   const filtered=data.posts.filter(x=>articleFilter==='all'||x.category===articleFilter);
   target.innerHTML=filtered.length?filtered.map(p=>`<article class="public-post"><span class="section-label">${p.category==='tuvi'?'☯ TỬ VI':p.category==='tarot'?'✦ TAROT':'✧ HUYỀN HỌC'}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary||p.body.slice(0,180))}</p><time>${esc(p.updated_at.slice(0,10))}</time><button class="button outline compact" type="button" data-read-post="${p.id}">Đọc bài viết ↗</button><div class="post-expanded hidden" id="read-post-${p.id}">${formatArticle(p.body)}</div></article>`).join(''):`<div class="empty-panel">${serverOnline?'Chưa có bài viết nào đã xuất bản trong chủ đề này.':'Chạy Kzoro Studio để xuất bản và hiển thị bài viết.'}</div>`;
   target.querySelectorAll('[data-read-post]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -70,6 +79,47 @@ document.querySelectorAll('[data-post-filter]').forEach(btn=>btn.addEventListene
   renderPosts();
 }));
 
+function renderAIStatusUI(){
+  const badge=$('tuvi-ai-status-badge');
+  const nbLink=$('tuvi-notebook-link');
+  const pill=$('header-ai-pill');
+  if(badge){
+    if(!serverOnline){
+      badge.className='ai-badge offline';
+      badge.innerHTML='<span class="online-dot"></span> Cần chạy server.py để dùng AI';
+    }else if(aiState.configured){
+      badge.className='ai-badge ready';
+      badge.innerHTML=`<span class="online-dot"></span> AI Sẵn sàng · ${esc(aiState.model)} (${aiState.knowledge_count} mục tri thức)`;
+    }else{
+      badge.className='ai-badge pending';
+      badge.innerHTML=`<span class="online-dot"></span> Đã liên kết ${aiState.knowledge_count} mục NotebookLM · Chưa có API Key`;
+    }
+  }
+  if(nbLink){
+    if(aiState.notebooklm_url){
+      nbLink.href=aiState.notebooklm_url;
+      nbLink.textContent=`📓 NotebookLM: ${aiState.notebooklm_name||'Tử vi'} ↗`;
+      nbLink.classList.remove('hidden');
+    }else{
+      nbLink.classList.add('hidden');
+    }
+  }
+  if(pill){
+    pill.innerHTML=aiState.configured
+      ? `<span class="online-dot ready"></span> AI · ${esc(aiState.provider.toUpperCase())}`
+      : '<span class="online-dot"></span> KZORO AI STUDIO';
+  }
+}
+
+async function fetchAIStatus(){
+  if(!serverOnline){renderAIStatusUI();return;}
+  try{
+    const info=await api('/api/ai/status');
+    aiState={...aiState,...info};
+  }catch{}
+  renderAIStatusUI();
+}
+
 async function fetchPublic(){
   try{
     const content=await api('/api/content');
@@ -83,6 +133,7 @@ async function fetchPublic(){
     $('studio-offline').textContent=error.message;
   }
   renderPosts();
+  await fetchAIStatus();
   notifyUpdate();
 }
 
@@ -90,7 +141,9 @@ async function checkSession(){
   if(!serverOnline)return;
   try{session=await api('/api/session');}catch{session={authenticated:false,csrf:null,username:null};}
   renderAdminState();
-  if(session.authenticated)await loadAdmin();
+  if(session.authenticated){
+    await Promise.all([loadAdmin(),loadAIConfig()]);
+  }
 }
 
 function renderAdminState(){
@@ -100,7 +153,7 @@ function renderAdminState(){
 }
 
 function status(message,isError=false,where='studio-status'){
-  const el=$(where);el.textContent=message;el.classList.toggle('status-error',isError);
+  const el=$(where);if(!el)return;el.textContent=message;el.classList.toggle('status-error',isError);
 }
 
 $('admin-login').addEventListener('submit',async event=>{
@@ -110,7 +163,7 @@ $('admin-login').addEventListener('submit',async event=>{
     session=await api('/api/login',{method:'POST',body:{username:$('admin-user').value,password:$('admin-password').value}});
     $('admin-password').value='';
     renderAdminState();
-    await loadAdmin();
+    await Promise.all([loadAdmin(),loadAIConfig()]);
     status('Đã đăng nhập thành công. Chào mừng bạn trở lại Kzoro Studio.');
   }catch(error){status(error.message,true,'admin-login-status');}
 });
@@ -127,6 +180,100 @@ async function loadAdmin(){
     renderAdminItems();
   }catch(error){status(error.message,true);}
 }
+
+async function loadAIConfig(){
+  try{
+    aiConfigData=await api('/api/admin/ai-config');
+    renderAIConfigUI();
+  }catch(error){status(error.message,true);}
+}
+
+function syncProviderUI(){
+  const prov=$('ai-provider').value;
+  $('ai-baseurl-wrap').classList.toggle('hidden',prov!=='openai');
+}
+$('ai-provider').addEventListener('change',()=>{
+  syncProviderUI();
+  const modelInput=$('ai-model');
+  if($('ai-provider').value==='gemini' && modelInput.value==='gpt-4o-mini')modelInput.value='gemini-2.5-flash';
+  if($('ai-provider').value==='openai' && modelInput.value==='gemini-2.5-flash')modelInput.value='gpt-4o-mini';
+});
+
+function renderAIConfigUI(){
+  if(!aiConfigData)return;
+  $('ai-provider').value=aiConfigData.provider||'gemini';
+  $('ai-model').value=aiConfigData.model||'gemini-2.5-flash';
+  $('ai-base-url').value=aiConfigData.base_url||'https://api.openai.com/v1';
+  $('ai-api-key').value='';
+  $('ai-clear-key').checked=false;
+  $('ai-notebook-name').value=aiConfigData.notebooklm_name||'Tử vi';
+  $('ai-notebook-url').value=aiConfigData.notebooklm_url||'';
+  $('ai-extra-instructions').value=aiConfigData.extra_instructions||'';
+  const keyBadge=$('ai-key-status');
+  keyBadge.textContent=aiConfigData.configured?`Đã lưu (${aiConfigData.masked_key})`:'Chưa cấu hình';
+  keyBadge.className=`key-badge ${aiConfigData.configured?'ok':'empty'}`;
+  syncProviderUI();
+
+  const seedSum=$('kb-seed-summary');
+  if(seedSum){
+    const srcs=(aiConfigData.seed_sources||[]).join(' · ');
+    seedSum.innerHTML=`Đã tích hợp sẵn <b>${aiConfigData.builtin_count} mục tri thức</b> từ NotebookLM <b>${esc(aiConfigData.notebooklm_name)}</b> (${esc(srcs)}).`;
+  }
+  const kbList=$('admin-kb-list');
+  if(kbList){
+    const docs=aiConfigData.knowledge_docs||[];
+    kbList.innerHTML=docs.length?docs.map(d=>`<article class="editor-item"><div><strong>${esc(d.title)}</strong><small>${esc(d.source)} ${d.tags?`· #${esc(d.tags)}`:''}</small><p>${esc(d.content.slice(0,150))}${d.content.length>150?'…':''}</p></div><div class="editor-item-actions"><button type="button" class="danger" data-delete-kb="${d.id}">Xóa</button></div></article>`).join(''):'<p class="empty-panel">Chưa có ghi chú tùy chỉnh bổ sung. Kho tri thức gốc từ NotebookLM Tử vi vẫn đang hoạt động.</p>';
+  }
+}
+
+$('ai-config-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  try{
+    await api('/api/admin/ai-config',{
+      method:'POST',
+      body:{
+        provider:$('ai-provider').value,
+        model:$('ai-model').value,
+        base_url:$('ai-base-url').value,
+        api_key:$('ai-api-key').value,
+        clear_api_key:$('ai-clear-key').checked,
+        notebooklm_name:$('ai-notebook-name').value,
+        notebooklm_url:$('ai-notebook-url').value,
+        extra_instructions:$('ai-extra-instructions').value
+      }
+    });
+    await Promise.all([loadAIConfig(),fetchAIStatus()]);
+    status('Đã lưu cấu hình AI & liên kết NotebookLM thành công.');
+  }catch(error){status(error.message,true);}
+});
+
+$('kb-add-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  try{
+    await api('/api/admin/knowledge',{
+      method:'POST',
+      body:{
+        title:$('kb-title').value,
+        source:$('kb-source').value,
+        tags:$('kb-tags').value,
+        content:$('kb-content').value
+      }
+    });
+    $('kb-title').value='';$('kb-tags').value='';$('kb-content').value='';
+    await Promise.all([loadAIConfig(),fetchAIStatus()]);
+    status('Đã nạp thêm tri thức mới vào Kho Tri Thức AI.');
+  }catch(error){status(error.message,true);}
+});
+
+$('admin-kb-list').addEventListener('click',async event=>{
+  const btn=event.target.closest('[data-delete-kb]');if(!btn)return;
+  if(!confirm('Xóa mục tri thức tùy chỉnh này khỏi kho RAG?'))return;
+  try{
+    await api(`/api/admin/knowledge/${btn.dataset.deleteKb}`,{method:'DELETE'});
+    await Promise.all([loadAIConfig(),fetchAIStatus()]);
+    status('Đã xóa mục tri thức.');
+  }catch(error){status(error.message,true);}
+});
 
 function renderAdminItems(){
   $('admin-post-list').innerHTML=adminData.posts.length?adminData.posts.map(p=>`<article class="editor-item"><div><strong>${esc(p.title)}</strong><small>${p.status==='published'?'● Đã xuất bản':'○ Bản nháp'} · ${esc(p.category)} · #${p.id}</small></div><div class="editor-item-actions"><button type="button" data-edit-post="${p.id}">Sửa</button><button type="button" class="danger" data-delete-post="${p.id}">Xóa</button></div></article>`).join(''):'<p class="empty-panel">Chưa có bài viết. Bạn có thể tạo bài đầu tiên ở bên trái.</p>';
@@ -230,8 +377,18 @@ $('contribute-form').addEventListener('submit',async event=>{
   }catch(error){status(error.message,true,'contribute-status');}
 });
 
+async function interpretTuViAI(payload){
+  return api('/api/ai/tuvi-interpret',{method:'POST',body:payload});
+}
+
+async function feedbackTarotAI(payload){
+  return api('/api/ai/tarot-feedback',{method:'POST',body:payload});
+}
+
 root.KzoroContent={
   interpretation,contributions,approvedMarkup,openContribution,
+  interpretTuViAI,feedbackTarotAI,formatMarkdown:formatArticle,
+  aiStatus:()=>aiState,
   refresh:fetchPublic,
   online:()=>serverOnline
 };
