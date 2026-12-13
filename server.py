@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Kzoro Studio: FastAPI + SQLite backend for owner-authenticated content management,
 AI-powered Tu Vi & Tarot interpretation, and NotebookLM knowledge base integration.
 No account/password is included in this project. Set up owner with setup-admin command.
@@ -128,6 +127,35 @@ def init_db():
 
 def hash_password(password: str, salt_hex: str) -> str:
     return hashlib.scrypt(password.encode('utf-8'), salt=bytes.fromhex(salt_hex), n=2**14, r=8, p=1).hex()
+
+
+
+def bootstrap_admin_from_env() -> None:
+    """Optional non-interactive owner setup for cloud hosts (e.g. Render free tier)."""
+    password = os.getenv('KZORO_ADMIN_PASSWORD', '').strip()
+    if not password:
+        return
+    username = os.getenv('KZORO_ADMIN_USER', 'owner').strip() or 'owner'
+    if not re.fullmatch(r'[a-zA-Z0-9_-]{3,32}', username) or len(password) < 12 or len(password) > 256:
+        print('Cảnh báo: KZORO_ADMIN_PASSWORD phải dài từ 12–256 ký tự; bỏ qua tự động tạo admin.', file=sys.stderr)
+        return
+    with db_conn() as db:
+        exists = db.execute('SELECT 1 FROM owner WHERE username=?', (username,)).fetchone()
+        if exists and os.getenv('KZORO_ADMIN_SYNC', '').lower() not in ('1', 'true', 'yes'):
+            return
+        salt = secrets.token_hex(16)
+        db.execute(
+            'INSERT INTO owner(username,password_salt,password_hash,created_at) VALUES(?,?,?,?) '
+            'ON CONFLICT(username) DO UPDATE SET password_salt=excluded.password_salt,password_hash=excluded.password_hash',
+            (username, salt, hash_password(password, salt), utc_now()),
+        )
+    print(f'Đã tự động khởi tạo tài khoản chủ website từ biến môi trường: {username}')
+
+
+@app.on_event('startup')
+def on_startup():
+    init_db()
+    bootstrap_admin_from_env()
 
 
 def setup_admin(username: str = 'owner'):
@@ -262,7 +290,7 @@ def get_ai_runtime_config() -> dict[str, Any]:
     provider = (saved.get('ai_provider') or os.getenv('AI_PROVIDER') or 'gemini').strip().lower()
     if provider not in ('gemini', 'openai'):
         provider = 'gemini'
-    default_model = 'gemini-2.5-flash' if provider == 'gemini' else 'gpt-4o-mini'
+    default_model = 'gemini-3.5-flash-lite' if provider == 'gemini' else 'gpt-4o-mini'
     model = (saved.get('ai_model') or os.getenv('AI_MODEL') or default_model).strip()
     base_url = (saved.get('ai_base_url') or os.getenv('AI_BASE_URL') or 'https://api.openai.com/v1').strip().rstrip('/')
     api_key = (
@@ -544,7 +572,7 @@ class ReviewPayload(BaseModel):
 
 class AIConfigPayload(BaseModel):
     provider: str = 'gemini'
-    model: str = 'gemini-2.5-flash'
+    model: str = 'gemini-3.5-flash-lite'
     base_url: str = 'https://api.openai.com/v1'
     api_key: str = ''
     clear_api_key: bool = False
@@ -943,6 +971,7 @@ if __name__ == '__main__':
     elif args.cmd == 'run':
         import uvicorn
         init_db()
+        bootstrap_admin_from_env()
         uvicorn.run(app, host=args.host, port=args.port, log_level='info')
     else:
         parser.print_help()

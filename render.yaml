@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: kzoro-huyenhoc-studio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py run --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: KZORO_HTTPS
+        value: "1"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: KZORO_ADMIN_PASSWORD
+        sync: false

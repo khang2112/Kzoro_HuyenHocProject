@@ -9,7 +9,7 @@ const prose=s=>esc(s).replace(/\r?\n/g,'<br>');
 let data={posts:[],interpretations:[],contributions:[]};
 let adminData={posts:[],interpretations:[],contributions:[]};
 let aiConfigData=null;
-let aiState={configured:false,provider:'gemini',model:'gemini-2.5-flash',notebooklm_name:'Tử vi',notebooklm_url:'',knowledge_count:0,seed_sources:[]};
+let aiState={configured:false,provider:'gemini',model:'gemini-3.5-flash-lite',notebooklm_name:'Tử vi',notebooklm_url:'',knowledge_count:0,seed_sources:[]};
 let session={authenticated:false,csrf:null,username:null};
 let serverOnline=false;
 let articleFilter='all';
@@ -130,7 +130,7 @@ async function fetchPublic(){
   }catch(error){
     serverOnline=false;
     $('studio-offline').classList.remove('hidden');
-    $('studio-offline').textContent=error.message;
+    $('studio-offline').textContent='Trang đang chạy ở chế độ web tĩnh (không có máy chủ Python). Để dùng Studio & Luận giải AI, hãy chạy `python server.py run` trên máy hoặc deploy lên Render.';
   }
   renderPosts();
   await fetchAIStatus();
@@ -195,14 +195,14 @@ function syncProviderUI(){
 $('ai-provider').addEventListener('change',()=>{
   syncProviderUI();
   const modelInput=$('ai-model');
-  if($('ai-provider').value==='gemini' && modelInput.value==='gpt-4o-mini')modelInput.value='gemini-2.5-flash';
-  if($('ai-provider').value==='openai' && modelInput.value==='gemini-2.5-flash')modelInput.value='gpt-4o-mini';
+  if($('ai-provider').value==='gemini' && modelInput.value==='gpt-4o-mini')modelInput.value='gemini-3.5-flash-lite';
+  if($('ai-provider').value==='openai' && modelInput.value==='gemini-3.5-flash-lite')modelInput.value='gpt-4o-mini';
 });
 
 function renderAIConfigUI(){
   if(!aiConfigData)return;
   $('ai-provider').value=aiConfigData.provider||'gemini';
-  $('ai-model').value=aiConfigData.model||'gemini-2.5-flash';
+  $('ai-model').value=aiConfigData.model||'gemini-3.5-flash-lite';
   $('ai-base-url').value=aiConfigData.base_url||'https://api.openai.com/v1';
   $('ai-api-key').value='';
   $('ai-clear-key').checked=false;

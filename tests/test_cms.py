@@ -124,7 +124,7 @@ def test_admin_ai_config_and_knowledge_crud(client):
     csrf = login(client)
     save_res = client.post('/api/admin/ai-config', json={
         'provider': 'gemini',
-        'model': 'gemini-2.5-flash',
+        'model': 'gemini-3.5-flash-lite',
         'base_url': 'https://api.openai.com/v1',
         'api_key': 'AIzaSyTestSecretKey123456',
         'clear_api_key': False,
@@ -148,3 +148,16 @@ def test_admin_ai_config_and_knowledge_crud(client):
     assert len(client.get('/api/admin/ai-config').json()['knowledge_docs']) == 1
     assert client.delete(f'/api/admin/knowledge/{doc_id}', headers=csrf).status_code == 200
     assert len(client.get('/api/admin/ai-config').json()['knowledge_docs']) == 0
+
+
+def test_bootstrap_admin_from_env(tmp_path, monkeypatch):
+    monkeypatch.setattr(server, 'DB_PATH', tmp_path / 'render_boot.sqlite3')
+    monkeypatch.setenv('KZORO_ADMIN_PASSWORD', 'render-super-secret-2026!')
+    monkeypatch.setenv('KZORO_ADMIN_USER', 'owner')
+    server.LOGIN_ATTEMPTS.clear()
+    server.init_db()
+    server.bootstrap_admin_from_env()
+    with TestClient(server.app) as c:
+        res = c.post('/api/login', json={'username': 'owner', 'password': 'render-super-secret-2026!'})
+        assert res.status_code == 200, res.text
+        assert res.json()['authenticated'] is True
